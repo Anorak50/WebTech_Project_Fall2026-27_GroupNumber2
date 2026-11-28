@@ -96,41 +96,12 @@ body {
 
 .splitcard {   
     display: flex;
-    max-width: 1080px;
+    max-width: 640px;
     margin: 34px auto;
     background-color: white;
     border-radius: 18px;
     box-shadow: 0 14px 34px rgba(11, 42, 107, 0.18);
     overflow: hidden;
-}
-
-.brand {   
-    flex: 0 0 42%;
-    padding: 38px 34px;
-    background: linear-gradient(165deg, #0b2a6b, #1f6feb);
-    color: white;
-}
-
-.brand h1 {
-    margin: 0 0 10px;
-    font-size: 32px;
-}
-
-.brand p {
-    margin: 0;
-    color: #d9e6ff;
-}
-
-.brandlist {  
-    list-style: none;
-    margin: 28px 0 0;
-    padding: 0;
-}
-
-.brandlist li {
-    margin-bottom: 16px;
-    padding-left: 12px;
-    border-left: 3px solid #7fb0ff;
 }
 
 .formside {  
@@ -230,11 +201,6 @@ select:focus {
     .splitcard {  
         flex-direction: column;
         margin: 18px;
-    }
-
-    .brand {
-        flex: none;
-        padding: 26px;
     }
 
     .formside {
