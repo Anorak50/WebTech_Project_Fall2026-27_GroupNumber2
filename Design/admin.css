@@ -103,8 +103,7 @@ h2, h3{
     font-weight: bold;
 }
 
-<<<<<<< HEAD
-.logoimg {
+.logo img {
     height: 28px;
 }
 
@@ -125,10 +124,6 @@ h2, h3{
 
 /* ===== buttons (every button has ONE class) ===== */
 .btn, .btn-grey, .btn-red {   /* shape of every button */
-=======
-/* Dashboard */
-.stats div{
->>>>>>> 46d48ef66024a5d62dbc04748c2eaedb4405cc0a
     display: inline-block;
     width: 23%;
     margin: 5px 1%;
