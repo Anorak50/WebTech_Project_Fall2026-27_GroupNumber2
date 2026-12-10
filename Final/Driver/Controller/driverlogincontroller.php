@@ -1,4 +1,6 @@
 <?php 
+require_once __DIR__ . "/../Model/db.php"; 
+
 session_start();
 function validateUserName($Username)
 {
@@ -58,21 +60,35 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PasswordError = validatePassword($Password);
 
         if($UsernameError == "" && $PasswordError == "")
-            {
+            {   
                 
-                $_SESSION["logged_in"] = true;
-                $_SESSION["username"] = $Username;
-                $Message = "Loged In Succcess";
+                $db = new Database();
 
-                if($Remember)
-                {
-                    setcookie("remember_user", $Username, time() + 86400*7, "/");
+                $User = $db->loginDriver($Username, $Password);
+                
+                if($User)
+                {   
+                    session_regenerate_id(true);
+
+                    $_SESSION["logged_in"] = true;
+                    $_SESSION["username"] = $Username;
+                    $Message = "Loged In Succcess";
+
+                    if($Remember)
+                    {
+                        setcookie("remember_user", $Username, time() + 86400*7, "/");
+                    }
+                    else
+                    {
+                        setcookie("remember_user", "", time() - 86400*7, "/");
+                    }
                 }
                 else
                 {
-                    setcookie("remember_user", "", time() - 86400*7, "/");
+                    $Message = "Invalid Username or Password";
                 }
-
+                header("Location: driver.html");
+                exit();
             }
     }
 ?>

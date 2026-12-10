@@ -43,7 +43,7 @@ include "../../Controller/driverlogincontroller.php";
 
                 <p class="success"> <?php echo $Message ?> </p>
 
-                <p class="muted">  <a href="driver.html"> open the Driver portal </a> </p>
+                <!-- <p class="muted">  <a href="driver.html"> open the Driver portal </a> </p> -->
             </form>
 
             

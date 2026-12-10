@@ -134,6 +134,8 @@ input[type="password"] {
     min-height: 4px;
 }
 .success{
-    color: green;
-    font-size: 18px;
+    color: #198754;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 15px;
 }
