@@ -14,7 +14,7 @@ include "../../Controller/driverlogincontroller.php";
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../index.html"> Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.html"> Wayfare </a>
             <div class="menu">
                 <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
                 <a href="driverregister.php"  >Register</a>
@@ -43,7 +43,7 @@ include "../../Controller/driverlogincontroller.php";
 
                 <p class="success"> <?php echo $Message ?> </p>
 
-                <!-- <p class="muted">  <a href="driver.html"> open the Driver portal </a> </p> -->
+                <!-- <p class="muted">  <a href="driver.php"> open the Driver portal </a> </p> -->
             </form>
 
             

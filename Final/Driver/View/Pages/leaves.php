@@ -10,14 +10,14 @@
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../index.html">  Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.html">  Wayfare </a>
             <div class="menu">
-                <a href="../index.html"> Home </a>
-                <a href="driver.html"> My trips </a>
-                <a class="active" href="leaves.html"> Leave and profile </a>
+                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="driver.php"> My trips </a>
+                <a class="active" href="leaves.php"> Leave and profile </a>
                 <span class="muted"> Rafi Driver (driver) </span>
             </div>
-            <a class="btn-grey" href="driverlogin.html"> Logout </a>
+            <a class="btn-grey" href="driverlogin.php"> Logout </a>
         </div>
 
         <div class="container">
@@ -164,4 +164,4 @@
         </div>
 
     </body>
-</html>
+</html>     

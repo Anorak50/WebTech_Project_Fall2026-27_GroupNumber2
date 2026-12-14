@@ -15,7 +15,7 @@ include "../../Controller/driverregistercontroller.php";
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../index.html">  Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.html">  Wayfare </a>
             <div class="menu">
                 <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
                 <a href="driverlogin.php">Login</a>
