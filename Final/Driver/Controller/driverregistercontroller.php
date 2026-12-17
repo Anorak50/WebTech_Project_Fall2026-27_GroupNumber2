@@ -168,8 +168,8 @@ function validateTerms($Terms)
 
 
 
-$Name = $Phone = $Email = $Age = $Gender = $LicenseType = $LicenseNumber = $Experience = $PreferredCity = $Username = $Pass = "";
-$NameError = $PhoneError = $EmailError = $AgeError = $GenderError = $LicenseTypeError = $LicenseNumberError = $ExperienceError = $PreferredCityError = $UsernameError = $PassError = "";
+$Name = $Phone = $Email = $Age = $Gender = $LicenseType = $LicenseNumber = $Experience = $PreferredCity = $Username = $Pass =$ConfirmPass = $Terms="";
+$NameError = $PhoneError = $EmailError = $AgeError = $GenderError = $LicenseTypeError = $LicenseNumberError = $ExperienceError = $PreferredCityError = $UsernameError = $PassError = $ConfirmPassError = $TermsError = "";
 $Message="";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
@@ -185,6 +185,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PreferredCity = $_POST["DrvCity"] ?? "";
         $Username = trim($_POST["DrvUsername"] ?? "");
         $Pass = $_POST["DrvPassword"] ?? "";
+        $ConfirmPass = $_POST["DrvConfirm"] ?? "";
+        $Terms= $_POST["DrvTerms"]??"";
 
         $NameError = validateName($Name);
         $PhoneError = validatePhone($Phone);
@@ -197,15 +199,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PreferredCityError = validatePreferredCity($PreferredCity);
         $UsernameError = validateUserName($Username);
         $PassError = validatePass($Pass);
+        $ConfirmPassError = validatePass($ConfirmPass);
+        $TermsError=validateTerms($Terms);
 
-        if($NameError == "" && $PhoneError == "" && $EmailError == "" && $AgeError == "" && $GenderError == "" && $LicenseTypeError == "" && $LicenseNumberError == "" && $ExperienceError == "" && $PreferredCityError == "" && $UsernameError == "" && $PassError == "")
+        if($NameError == "" && $PhoneError == "" && $EmailError == "" && $AgeError == "" && $GenderError == "" && 
+        $LicenseTypeError == "" && $LicenseNumberError == "" && $ExperienceError == "" && $PreferredCityError == "" && 
+        $UsernameError == "" && $PassError == "" && $ConfirmPassError=="" && $TermsError=="")
             {
                 $db = new Database();
                 if($db->driverExists($Username, $Email, $LicenseNumber))
                 {
                     $Message = "Username, email or license number already exists";
                 }
-                else if($db->createDriver($Name, $Email, $Phone, $Age, $Gender, $LicenseType, $LicenseNumber, $Experience, $PreferredCity, $Username, $Pass))
+                else if($db->createDriver($Name, $Email, $Phone, $Age, $Gender, $LicenseType, $LicenseNumber, $Experience, 
+                $PreferredCity, $Username, $Pass))
                 {
                     header("Location: driverlogin.php");
                     exit();
