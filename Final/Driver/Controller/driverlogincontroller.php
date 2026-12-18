@@ -8,7 +8,7 @@ function validateUserName($Username)
     {
         return "Please enter you username";
     }
-    else if(!preg_match("/^[a-zA-Z0-9_]{3,20}$/",$Username))
+    else if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/",$Username))
     {
         return "Username format is not valid";
     }
@@ -42,9 +42,9 @@ $Message = "";
 $Remember = false;
 
 
-if(isset($_COOKIE["remember_user"]))
+if(isset($_COOKIE["wayfare_driver"]))
 {
-    $Username = $_COOKIE["remember_user"];
+    $Username = $_COOKIE["wayfare_driver"];
     $Remember = true;
    
 }
@@ -71,24 +71,28 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     session_regenerate_id(true);
 
                     $_SESSION["logged_in"] = true;
-                    $_SESSION["username"] = $Username;
+                    $_SESSION["user_id"]= $User["user_id"];
+                    $_SESSION["username"] = $User["username"];
+                    $_SESSION["name"] = $User["name"];
                     $Message = "Loged In Succcess";
 
                     if($Remember)
                     {
-                        setcookie("remember_user", $Username, time() + 86400*7, "/");
+                        setcookie("wayfare_driver", $Username, time() + 86400*7, "/");
                     }
                     else
                     {
-                        setcookie("remember_user", "", time() - 86400*7, "/");
+                        setcookie("wayfare_driver", "", time() - 86400*7, "/");
                     }
+
+                    header("Location: driver.php");
+                    exit();
                 }
                 else
                 {
                     $Message = "Invalid Username or Password";
                 }
-                header("Location: driver.php");
-                exit();
+                
             }
     }
 ?>

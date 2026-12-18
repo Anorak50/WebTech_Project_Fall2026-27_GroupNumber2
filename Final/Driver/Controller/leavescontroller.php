@@ -1,4 +1,12 @@
 <?php
+require_once __DIR__ . "/../Model/db.php";
+session_start();
+
+if(!isset($_SESSION["logged_in"]))
+{
+    header("Location: driverlogin.php");
+    exit();
+}
 
 function validateName($Name)
 {
@@ -146,10 +154,14 @@ function validateReason($Reason)
     return "";
 }
 
-
+$Message1=$Message2=$Message3="";
 $Name = $Phone = $Email = $Age = $Gender = $LicenseType=$Pass=$ConfirmPass=$LeaveType=$LeaveDate=$Duration=$Reason="";
 $NameError = $PhoneError = $EmailError = $AgeError = $GenderError = $LicenseTypeError = $PassError = $ConfirmPassError 
 = $LeaveTypeError = $LeaveDateError = $DurationError = $ReasonError = "";
+
+$Name = $_SESSION["name"]??"";
+$Username = $_SESSION["username"] ?? "";
+$UserId = $_SESSION["user_id"] ?? "";
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
@@ -161,6 +173,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $Age = trim($_POST["DrvAge"] ?? "");
         $Gender = $_POST["DrvGender"] ?? "";
         $LicenseType = $_POST["DrvLicenseType"] ?? "";
+        $Username = $_SESSION["username"] ?? "";
 
         $NameError = validateName($Name);
         $PhoneError = validatePhone($Phone);
@@ -168,14 +181,45 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $AgeError = validateAge($Age);
         $GenderError = validateGender($Gender);
         $LicenseTypeError = validateLicenseType($LicenseType);
+
+        if($NameError=="" && $PhoneError=="" && $EmailError=="" && $AgeError=="" && $GenderError=="" && $LicenseTypeError=="")
+        {
+            $db = new Database();
+            if($db->emailExists($Email, $Username))
+            {
+                $EmailError = "Email already exists";
+            }
+            else if($db->editDriver($Name, $Email, $Phone, $Age, $Gender, $LicenseType, $Username))
+            {
+                $Message1="Profile Updated";
+            }
+            else
+            {
+                $Message1 = "Update Failed, try again";
+            }
+        }
     }
     if(isset($_POST["passSubmit"]))
     {
         $Pass = $_POST["DrvPassword"] ?? "";
         $ConfirmPass = $_POST["DrvConfirm"] ?? "";
+        $Username = $_SESSION["username"] ?? "";
 
         $PassError = validatePass($Pass);
         $ConfirmPassError = validateConfirmPass($Pass,$ConfirmPass);
+
+        if($PassError=="" && $ConfirmPassError=="")
+        {
+            $db=new Database();
+            if($db->changePass($Pass, $Username))
+            {
+                $Message2="Password changed successful";
+            }
+            else
+            {
+                $Message2 = "Password change Failed, try again";
+            }
+        }
     }
     if(isset($_POST["leaveSubmit"]))
     {
@@ -188,6 +232,20 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $LeaveDateError=validateLeaveDate($LeaveDate);
         $DurationError=validateDuration($Duration);
         $ReasonError=validateReason($Reason);
+
+        if($LeaveDateError=="" && $LeaveTypeError=="" && $DurationError=="" && $ReasonError=="")
+        {
+            $db = new Database();
+            if($db->sendleaveRequest($UserId, $LeaveType, $LeaveDate, $Duration, $Reason))
+            {
+                $Message3="Leave request submitted";
+            }
+            else
+            {
+                $Message3 = "Submission Failed, try again";
+            }
+        }
+
     }
 
    

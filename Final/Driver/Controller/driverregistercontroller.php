@@ -199,7 +199,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PreferredCityError = validatePreferredCity($PreferredCity);
         $UsernameError = validateUserName($Username);
         $PassError = validatePass($Pass);
-        $ConfirmPassError = validatePass($ConfirmPass);
+        $ConfirmPassError = validateConfirmPass($Pass, $ConfirmPass);
         $TermsError=validateTerms($Terms);
 
         if($NameError == "" && $PhoneError == "" && $EmailError == "" && $AgeError == "" && $GenderError == "" && 
@@ -207,7 +207,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $UsernameError == "" && $PassError == "" && $ConfirmPassError=="" && $TermsError=="")
             {
                 $db = new Database();
-                if($db->driverExists($Username, $Email, $LicenseNumber))
+                if($db->driverExists($Username, $Email) || $db->licenseExists($LicenseNumber))
                 {
                     $Message = "Username, email or license number already exists";
                 }
