@@ -177,3 +177,10 @@ th{
     gap: 8px;
     margin-top: 12px;
 }
+
+.error {
+    color: #c62828;                  
+    font-size: 13px;
+    margin: 0 0 8px 0;
+    min-height: 4px;
+}

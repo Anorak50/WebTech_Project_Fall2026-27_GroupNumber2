@@ -157,6 +157,91 @@ class Database{
         return $success;
     }
 
+    public function getCarName($carId)
+    {
+        $sql = "SELECT name FROM cars WHERE car_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $carId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $car = $result->fetch_assoc();
+        $stmt->close();
+
+        return $car["name"];
+    }
+
+    public function getUserName($userId)
+    {
+        $sql = "SELECT name FROM users WHERE user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+
+        return $user["name"];
+    }
+
+    public function getTrips($driverId)
+    {
+        $sql = "SELECT booking_id, car_id, customer_id, start_date, end_date, total_amount, status FROM bookings WHERE driver_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $driverId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $trips = [];
+        while($row = $result->fetch_assoc())
+        {
+            $trips[] = $row;
+        }
+        $stmt->close();
+
+        for($i = 0; $i < count($trips); $i++)
+        {
+            $trips[$i]["car_name"] = $this->getCarName($trips[$i]["car_id"]);
+            $trips[$i]["customer_name"] = $this->getUserName($trips[$i]["customer_id"]);
+        }
+
+        return $trips;
+    }
+    
+    public function startTrip($bookingId, $driverId)
+    {
+        $sql = "UPDATE bookings SET status='Started' where booking_id=? AND driver_id=? AND status='Approved'";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $bookingId, $driverId);
+        $stmt->execute();
+        $success = $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function completeTrip($bookingId, $driverId)
+    {
+        $sql = "UPDATE bookings SET status='Completed' where booking_id=? AND driver_id=? AND status='Started'";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $bookingId, $driverId);
+        $stmt->execute();
+        $success = $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function declineTrip($bookingId, $driverId)
+    {
+        $sql = "UPDATE bookings SET driver_id=NULL where booking_id=? AND driver_id=? AND status='Approved'";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $bookingId, $driverId);
+        $stmt->execute();
+        $success = $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }
+
 
 }
 ?>
