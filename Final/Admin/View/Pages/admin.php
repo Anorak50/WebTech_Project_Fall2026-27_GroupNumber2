@@ -138,6 +138,11 @@
             <input type="text" id="UserPhone" placeholder="01XXXXXXXXX">
         </label>
         <p id="UserPhoneError" class="error"></p>
+        <div class="radiogroup">           <!-- gender needs to be added for database accuracy -->
+                        <label><input type="radio" name="Gender" value="Male" <?php if ($Gender === "Male") echo "checked"; ?>> Male</label>
+                        <label><input type="radio" name="Gender" value="Female" <?php if ($Gender === "Female") echo "checked"; ?>> Female</label>
+                        <label><input type="radio" name="Gender" value="Other" <?php if ($Gender === "Other") echo "checked"; ?>> Other</label>
+        </div>
         <label for="UserRole">Role
             <select id="UserRole">
                 <option value="">Select a role</option>
