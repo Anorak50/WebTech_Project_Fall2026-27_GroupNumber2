@@ -49,8 +49,9 @@ document.addEventListener("DOMContentLoaded", function () {
     let adminLoginForm = document.getElementById("adminLoginForm");
     if (adminLoginForm) {
         adminLoginForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_admin_login_data();
+            if (!collect_admin_login_data()) {
+                event.preventDefault();   // stop the form only when something is wrong
+            }
         });
     }
 
@@ -58,14 +59,13 @@ document.addEventListener("DOMContentLoaded", function () {
     let AdminRegisterForm = document.getElementById("AdminRegisterForm");
     if (AdminRegisterForm) {
         AdminRegisterForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_admin_register_data();
+            if (!collect_admin_register_data()) {
+                event.preventDefault();   // stop the form only when something is wrong
+            }
         });
     }
 
 });
-
-
 
 //Add User Validation
 
@@ -539,7 +539,7 @@ function collect_admin_register_data() {
     let validEmail = validateAdmEmail();
     let validPhone = validateAdmPhone();
     let validAge = validateAdmAge();
-    let validGender = validateAdmGender();
+    //let validGender = validateAdmGender();
     let validDepartment = validateAdmDepartment();
     let validPassword = validateAdmPassword();
     let validConfirm = validateAdmConfirm();
@@ -548,7 +548,8 @@ function collect_admin_register_data() {
     let msg = document.getElementById("msg");
 
     if (validName && validEmail && validPhone && validAge &&
-        validGender && validDepartment && validPassword &&
+        //validGender &&
+         validDepartment && validPassword &&
         validConfirm && validTerms) {
 
         msg.innerHTML = "Admin registration form is correct";
@@ -638,20 +639,20 @@ function validateAdmAge() {
     }
 }
 
-function validateAdmGender() {
+// function validateAdmGender() {
 
-    let gender = document.querySelector('input[name="admGender"]:checked');
-    let Error = document.getElementById("AdmGenderError");
+//     let gender = document.querySelector('input[name="Gender"]:checked');
+//     let Error = document.getElementById("AdmGenderError");
 
-    if (gender == null) {
-        Error.innerHTML = "Please Select A Gender";
-        return false;
-    }
-    else {
-        Error.innerHTML = "";
-        return true;
-    }
-}
+//     if (gender == null) {
+//         Error.innerHTML = "Please Select A Gender";
+//         return false;
+//     }
+//     else {
+//         Error.innerHTML = "";
+//         return true;
+//     }
+// }
 
 function validateAdmDepartment() {
 
@@ -677,10 +678,12 @@ function validateAdmPassword() {
         Error.innerHTML = "Please Enter A Password";
         return false;
     }
-    else if (password.length < 6 ||
-             !/[A-Za-z]/.test(password) ||
-             !/[0-9]/.test(password)) {
-        Error.innerHTML = "Password must have at least 6 characters, a letter and a number";
+    else if (password.length < 8 ||
+             !/[a-z]/.test(password) ||
+             !/[A-Z]/.test(password) ||
+             !/[0-9]/.test(password) ||
+             !/[\W_]/.test(password)) {
+        Error.innerHTML = "Password must have at least 8 characters, an uppercase letter, a lowercase letter, a number and a special character";
         return false;
     }
     else {

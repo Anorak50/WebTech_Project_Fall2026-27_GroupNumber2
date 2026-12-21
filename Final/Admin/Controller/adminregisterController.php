@@ -19,9 +19,9 @@ function validatePhone($Phone)
         {
             return "Phone Number Required";
         }
-    if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/",$Phone))
+    if(!preg_match("/^01[3-9][0-9]{8}$/",$Phone))
         {
-            return "Enter a valid Bangladeshi number (e.g. 01712345678 or +8801712345678)";
+            return "Enter a valid 11 digit Bangladeshi number (e.g. 01712345678 or +8801712345678)";
         }
     return "";
 }
@@ -35,19 +35,6 @@ function validateEmail($Email)
     if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
         {
             return "Enter a Valid Email Address";
-        }
-    return "";
-}
-
-function validateUserName($UserName)
-{
-    if($UserName == "")
-        {
-            return "Username Is Required";
-        }
-    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
-        {
-            return "Username Must be 4-20 characters (letters, numbers, underscore)";
         }
     return "";
 }
@@ -108,12 +95,23 @@ function validateConfirmPassword($Password, $ConfirmPassword)
     }
     return "";
 }
+//extra edits
+function validateTerms($Terms)
+{
+    if(!$Terms)
+    {
+        return "Please confirm this person may manage the system";
+    }
+    return "";
+}
 
 
 $Name = $Email = $Phone = $Age = $Gender = $Department = $Password = $ConfirmPassword = "";
 $NameError = $EmailError = $PhoneError = $AgeError = $GenderError = $DepartmentError = $PasswordError = $ConfirmPasswordError = "";
-
+$Terms = false;
+$TermsError = "";
 $Message = "";
+$MessageColor = "red";
 
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
@@ -126,6 +124,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $Department = trim($_POST["Department"] ?? "");
         $Password = $_POST["password"] ?? "";
         $ConfirmPassword = $_POST["confirm_password"] ?? "";
+        $Terms = isset($_POST["terms"]);
+        
 
         $NameError = validateName($Name);
         $PhoneError = validatePhone($Phone);
@@ -135,23 +135,34 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $DepartmentError = validateDepartment($Department);
         $PasswordError = validatePassword($Password);
         $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
+        $TermsError = validateTerms($Terms);
 
-        if ($NameError == "" && $PhoneError == "" && $EmailError == "" && $AgeError == "" && $GenderError == "" && $DepartmentError == "" && $PasswordError == "" && $ConfirmPasswordError == "") {
+        if ($NameError == "" && $PhoneError == "" && $EmailError == "" && $AgeError == "" && $GenderError == "" && $DepartmentError == "" && $PasswordError == "" && $ConfirmPasswordError == "" && $TermsError == "")
+        {
             $db = new Database();
 
-            if ($db->userExist($Email)) {
+            if ($db->userExist($Email)) 
+            {
                 $EmailError = "Email is already registered";
-            } else {
-                $inserted = $db->createuser($Name, $Email, $Phone, (int)$Age, $Gender, $Department, $Password);
-                if ($inserted) {
-                    $Message = "Admin registered successfully!";
-                    $Name = $Email = $Phone = $Age = $Gender = $Department = "";
-                } else {
-                    $Message = "Registration failed. Please try again.";
-                }
+                $Message = "Please fix the errors above";
+            } 
+            else if($db->createAdmin($Name, $Email, $Phone, (int)$Age, $Gender, $Department, $Password))
+            { 
+                $Message = "Admin registered successfully!";
+                $MessageColor = "green";
+                $Name = $Email = $Phone = $Age = $Gender = $Department = "";
+                $Terms = false;
+            }
+            else
+            {
+                $Message = "Registration failed. Please try again.";
             }
         }
+        else
+        {
+            $Message = "Please fix the errors above";
+        }
     }
-?>
+    //$Password = $ConfirmPassword = "";
+?> 
 
-<!-- Age,gender,department remaining -->

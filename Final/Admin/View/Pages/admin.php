@@ -1,3 +1,4 @@
+<?php include "../../Controller/AdminAuthController.php"; ?>
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -13,19 +14,19 @@
     <div class="topbar">
        <a class="logo"> <img src="../Image/car.jpg" alt="Wayfare logo">Wayfare</a> 
        <div class="menu">
-                <a href="../index.html">Home</a>
-                <a href="admin.html">My Portal</a>
-                <span class="muted">Ark Admin (admin)</span>
+                <a href="../index.php">Home</a>
+                <a href="admin.php">My Portal</a>
+                <span class="muted"><?php echo htmlspecialchars($AdminName); ?> (admin)</span>
         </div>
-        <a href="adminlogin.html" id="logoutBtn"> Logout </a>
+        <a href="../../Controller/LogoutController.php" id="logoutBtn"> Logout </a>
     </div>
 
 
     <!-- Sidebar -->
     <div class="side">
-        <a class="active" href="admin.html"> Dashboard and users </a>
-        <a href="branches.html"> Branches and bookings </a>
-        <!-- <a href="adminregister.html"> Register admin </a> -->
+        <a class="active" href="admin.php"> Dashboard and users </a>
+        <a href="branches.php"> Branches and bookings </a>
+        <!-- <a href="adminregister.php"> Register admin </a> -->
     </div>
 
     
