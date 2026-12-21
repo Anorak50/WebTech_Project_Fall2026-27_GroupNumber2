@@ -157,6 +157,46 @@ class Database{
         return $success;
     }
 
+    public function getProfile($userId)
+    {
+        $sql = "SELECT name, email, phone, age, gender FROM users WHERE user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $profile = $result->fetch_assoc();
+        $stmt->close();
+
+        $sql = "SELECT license_type FROM drivers WHERE user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $userId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $driver = $result->fetch_assoc();
+        $stmt->close();
+
+        $profile["license_type"] = $driver["license_type"];
+
+        return $profile;
+    }
+
+    public function getLeaves($driverId)
+    {
+        $sql = "SELECT leave_date, leave_type, duration, reason, status FROM leaves WHERE driver_id = ? ORDER BY leave_date DESC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $driverId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $leaves = [];
+        while($row = $result->fetch_assoc())
+        {
+            $leaves[] = $row;
+        }
+        $stmt->close();
+
+        return $leaves;
+    }
+
     public function getCarName($carId)
     {
         $sql = "SELECT name FROM cars WHERE car_id = ?";

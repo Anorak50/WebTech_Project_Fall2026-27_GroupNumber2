@@ -13,12 +13,12 @@ include "../../Controller/leavescontroller.php";
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../../../Dashboard/View/Pages/index.html">  Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.php">  Wayfare </a>
             <div class="menu">
-                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="driver.php"> My trips </a>
                 <a class="active" href="leaves.php"> Leave and profile </a>
-                <span class="muted"> Rafi Driver (driver) </span>
+                <span class="muted"> <?php echo $DriverName; ?>  </span>
             </div>
             <a class="btn-grey" href="driverlogin.php"> Logout </a>
         </div>
@@ -30,12 +30,12 @@ include "../../Controller/leavescontroller.php";
                 <div class="panel">
                     <h3> My profile </h3>
                     <p>
-                        <b>Name:</b> Rafi Driver <br>
-                        <b>Email:</b> driver@wf.com <br>
-                        <b>Phone:</b> 01700000003 <br>
-                        <b>Age:</b> 32 <br>
-                        <b>Gender:</b> Male <br>
-                        <b>License type:</b> Medium
+                        <b>Name:</b> <?php echo $Profile["name"]; ?> <br>
+                        <b>Email:</b> <?php echo $Profile["email"]; ?> <br>
+                        <b>Phone:</b> <?php echo $Profile["phone"]; ?> <br>
+                        <b>Age:</b> <?php echo $Profile["age"]; ?> <br>
+                        <b>Gender:</b> <?php echo $Profile["gender"]; ?> <br>
+                        <b>License type:</b> <?php echo $Profile["license_type"]; ?>
                     </p>
                 </div>
 
@@ -76,6 +76,7 @@ include "../../Controller/leavescontroller.php";
 
                     <input type="submit" class="btn" name="profileSubmit" value="Save profile">
                     <input type="reset" class="btn-grey" name="profileReset" value="Reset">
+                    <p class="success"><?php echo $Message1; ?></p>
                 </form>
 
 
@@ -92,6 +93,7 @@ include "../../Controller/leavescontroller.php";
 
                     <input type="submit" class="btn" name="passSubmit" value="Change password">
                     <input type="reset" class="btn-grey" name="passReset" value="Reset">
+                    <p class="success"><?php echo $Message2; ?></p>
                 </form>
 
                 
@@ -106,20 +108,15 @@ include "../../Controller/leavescontroller.php";
                                 <th> Reason </th>
                                 <th> Status </th>
                             </tr>
+                            <?php foreach($Leaves as $Leave) { ?>
                             <tr>
-                                <td> 2026-11-20 </td>
-                                <td> Family </td>
-                                <td> Full day </td>
-                                <td> Family event </td>
-                                <td> <span class="reqPending"> Pending </span> </td>
+                                <td> <?php echo $Leave["leave_date"]; ?> </td>
+                                <td> <?php echo $Leave["leave_type"]; ?> </td>
+                                <td> <?php echo $Leave["duration"]; ?> </td>
+                                <td> <?php echo $Leave["reason"]; ?> </td>
+                                <td> <span class="req<?php echo $Leave["status"]; ?>"> <?php echo $Leave["status"]; ?> </span> </td>
                             </tr>
-                            <tr>
-                                <td> 2026-10-10 </td>
-                                <td> Sick </td>
-                                <td> Half day </td>
-                                <td> Medical checkup </td>
-                                <td> <span class="reqApproved"> Approved </span> </td>
-                            </tr>
+                            <?php } ?>
                         </table>
                     </div>
 
@@ -160,6 +157,7 @@ include "../../Controller/leavescontroller.php";
 
                     <input type="submit" class="btn" name="leaveSubmit" value="Add request">
                     <input type="reset" class="btn-grey" name="leaveReset" value="Reset">
+                    <p class="success"><?php echo $Message3; ?></p>
                 </form>
 
                 

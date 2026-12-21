@@ -14,7 +14,7 @@ function validateName($Name)
     {
         return "Please Enter your name";
     }
-    if(!preg_match("/^[a-zA-Z][a-zA-Z .'-]{2,49}$/", $Name))
+    if(!preg_match("/^01[3-9]\d{8}$/", $Name))
     {
         return "Name must start with a letter and be 3-50 characters";
     }
@@ -159,9 +159,11 @@ $Name = $Phone = $Email = $Age = $Gender = $LicenseType=$Pass=$ConfirmPass=$Leav
 $NameError = $PhoneError = $EmailError = $AgeError = $GenderError = $LicenseTypeError = $PassError = $ConfirmPassError 
 = $LeaveTypeError = $LeaveDateError = $DurationError = $ReasonError = "";
 
-$Name = $_SESSION["name"]??"";
+
 $Username = $_SESSION["username"] ?? "";
 $UserId = $_SESSION["user_id"] ?? "";
+$DriverName = $_SESSION["name"] ?? "";
+$db = new Database();
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
@@ -184,13 +186,13 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($NameError=="" && $PhoneError=="" && $EmailError=="" && $AgeError=="" && $GenderError=="" && $LicenseTypeError=="")
         {
-            $db = new Database();
             if($db->emailExists($Email, $Username))
             {
                 $EmailError = "Email already exists";
             }
             else if($db->editDriver($Name, $Email, $Phone, $Age, $Gender, $LicenseType, $Username))
             {
+                $_SESSION["name"] = $Name;
                 $Message1="Profile Updated";
             }
             else
@@ -210,7 +212,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($PassError=="" && $ConfirmPassError=="")
         {
-            $db=new Database();
             if($db->changePass($Pass, $Username))
             {
                 $Message2="Password changed successful";
@@ -235,7 +236,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($LeaveDateError=="" && $LeaveTypeError=="" && $DurationError=="" && $ReasonError=="")
         {
-            $db = new Database();
             if($db->sendleaveRequest($UserId, $LeaveType, $LeaveDate, $Duration, $Reason))
             {
                 $Message3="Leave request submitted";
@@ -245,12 +245,9 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 $Message3 = "Submission Failed, try again";
             }
         }
-
-    }
-
-   
+    }  
 }
-
-
-
+$Profile = $db->getProfile($UserId);
+$DriverName = $_SESSION["name"] ?? "";
+$Leaves = $db->getLeaves($UserId);
 ?>
