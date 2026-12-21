@@ -78,7 +78,7 @@ include "../../Controller/driverregistercontroller.php";
                     <p id="DrvCityError" name="DrvCityError" class="error"><?php echo $PreferredCityError; ?></p>
 
                     <h4>Username</h4>
-                        <input type="text" id="DrvUsername" name="DrvUsername" placeholder="Enter a username" value="<?php echo htmlspecialchars($Username); ?>">
+                        <input type="text" id="DrvUsername" name="DrvUsername" placeholder="Enter a username" value="<?php echo htmlspecialchars($Username); ?>" oninput="checkUser()">
                     <p id="DrvUsernameError" name="DrvUsernameError" class="error"><?php echo $UsernameError; ?></p>
 
                     <h4>Password</h4>

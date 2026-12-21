@@ -172,6 +172,22 @@ $Name = $Phone = $Email = $Age = $Gender = $LicenseType = $LicenseNumber = $Expe
 $NameError = $PhoneError = $EmailError = $AgeError = $GenderError = $LicenseTypeError = $LicenseNumberError = $ExperienceError = $PreferredCityError = $UsernameError = $PassError = $ConfirmPassError = $TermsError = "";
 $Message="";
 
+if(isset($_POST["checkUser"]))
+{
+    $Username = trim($_POST["username"] ?? "");
+    $UsernameError = validateUserName($Username);
+    if($UsernameError=="")
+    {
+        $db = new Database();
+        if($db->driverExists($Username, ""))
+        {
+            $UsernameError ="UserName Exist";
+        }
+    }
+        echo $UsernameError =="" ? "<span class= 'success'> User Name Available  </span>" :$UsernameError;
+        exit();
+    }
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $Name = trim($_POST["DrvName"] ?? "");

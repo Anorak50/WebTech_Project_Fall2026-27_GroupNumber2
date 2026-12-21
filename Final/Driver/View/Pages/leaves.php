@@ -47,7 +47,7 @@ include "../../Controller/leavescontroller.php";
                     <p id="DriverNameError" class="error"><?php echo $NameError ?></p>
 
                     <h4>Email</h4>
-                    <input type="email" id="DriverEmail" name="DrvEmail" value="<?php echo htmlspecialchars($Email); ?>" placeholder="Enter Your Email">
+                    <input type="email" id="DriverEmail" oninput="checkEmail()" name="DrvEmail" value="<?php echo htmlspecialchars($Email); ?>" placeholder="Enter Your Email">
                     <p id="DriverEmailError" class="error"><?php echo $EmailError; ?></p>
 
                     <h4>Phone</h4>

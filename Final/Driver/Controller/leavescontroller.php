@@ -165,6 +165,29 @@ $UserId = $_SESSION["user_id"] ?? "";
 $DriverName = $_SESSION["name"] ?? "";
 $db = new Database();
 
+if(isset($_POST["checkEmail"]))
+{
+    $Email = trim($_POST["email"] ?? "");
+    $EmailError = validateEmail($Email);
+    if($EmailError=="")
+    {
+        if($db->emailExists($Email, $Username))
+        {
+            $EmailError ="Email Already Exists";
+        }
+    }
+        echo $EmailError =="" ? "<span class= 'success'> Email Available  </span>" :$EmailError;
+        exit();
+    }
+
+$Profile = $db->getProfile($UserId);
+$Name = $Profile["name"];
+$Email = $Profile["email"];
+$Phone = $Profile["phone"];
+$Age = $Profile["age"];
+$Gender = $Profile["gender"];
+$LicenseType = $Profile["license_type"];
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     if(isset($_POST["profileSubmit"]))
