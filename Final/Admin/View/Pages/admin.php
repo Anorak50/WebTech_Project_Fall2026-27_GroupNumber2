@@ -9,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Design/admin.css">
-    <!-- <script src="../JS/admin.js" defer></script> -->
+    <script src="../JS/admin.js" defer></script>
     <title>Admin - Dashboard</title>
 </head>
 <body>

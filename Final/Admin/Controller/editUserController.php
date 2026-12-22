@@ -51,7 +51,7 @@ else if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST" && isset($_POST["UpdateUser
         $editUserEmail = trim($_POST["EditEmail"] ?? "");
         $editUserPhone = trim($_POST["EditPhone"] ?? "");
         $editUserAge = $_POST["EditAge"] ?? "";
-        $editUserGender = "";
+        // $editUserGender = "";
         $editUserRole = strtolower(trim($_POST["Role"] ?? ""));
         $editUserStatus = strtolower(trim($_POST["UserStatus"] ?? ""));
         $editUserPassword = $_POST["EditPassword"] ?? "";

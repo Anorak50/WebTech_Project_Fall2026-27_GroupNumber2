@@ -1,14 +1,6 @@
 <?php 
 require_once __DIR__ . "/../Model/db.php"; 
 session_start();
-// setcookie("test_cookie", "Hello", time() + 3600, "/");
-
-// an admin who is already logged in,don't need the login page
-// if(($_SESSION["role"] ?? "") == "admin")
-// {
-//     header("Location: admin.php");
-//     exit();
-// }
 
 if(($_SESSION["logged_in"] ?? false) === true && ($_SESSION["role"] ?? "") === "admin")
 {

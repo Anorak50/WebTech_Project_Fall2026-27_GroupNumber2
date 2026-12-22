@@ -1,66 +1,71 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    //Add User Form
+    // Add User Form
     let userForm = document.getElementById("userForm");
     if (userForm) {
         userForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_user_data();
-        });
-    }
-
-    //Edit User Form
-    let editUserForm = document.getElementById("editUserForm");
-    if (editUserForm) {
-        editUserForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_edit_user_data();
-        });
-    }
-
-    //Add Branch Form
-    let branchForm = document.getElementById("branchForm");
-    if (branchForm) {
-        branchForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_branch_data();
-        });
-    }
-
-    //Edit Branch Form
-    let editBranchForm = document.getElementById("editBranchForm");
-    if (editBranchForm) {
-        editBranchForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_edit_branch_data();
-        });
-    }
-
-    //Booking Filter Form
-    let bookingFilterForm = document.getElementById("bookingFilterForm");
-    if (bookingFilterForm) {
-        bookingFilterForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            collect_booking_filter_data();
-        });
-    }
-
-    //Admin Login Form
-    let adminLoginForm = document.getElementById("adminLoginForm");
-    if (adminLoginForm) {
-        adminLoginForm.addEventListener("submit", function (event) {
-            if (!collect_admin_login_data()) {
-                event.preventDefault();   // stop the form only when something is wrong
+            if (!collect_user_data()) {
+                event.preventDefault();
             }
         });
     }
 
-    //Admin Registration Form
+    // Edit User Form
+    let editUserForm = document.getElementById("editUserForm");
+    if (editUserForm) {
+        editUserForm.addEventListener("submit", function (event) {
+            if (!collect_edit_user_data()) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // Add Branch Form
+    let branchForm = document.getElementById("branchForm");
+    if (branchForm) {
+        branchForm.addEventListener("submit", function (event) {
+            if (!collect_branch_data()) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // Edit Branch Form
+    let editBranchForm = document.getElementById("editBranchForm");
+    if (editBranchForm) {
+        editBranchForm.addEventListener("submit", function (event) {
+            if (!collect_edit_branch_data()) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // Booking Filter Form
+    let bookingFilterForm = document.getElementById("bookingFilterForm");
+    if (bookingFilterForm) {
+        bookingFilterForm.addEventListener("submit", function (event) {
+            if (!collect_booking_filter_data()) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // Admin Login Form
+    let adminLoginForm = document.getElementById("adminLoginForm");
+    if (adminLoginForm) {
+        adminLoginForm.addEventListener("submit", function (event) {
+            if (!collect_admin_login_data()) {
+                event.preventDefault();
+            }
+        });
+    }
+
+    // Admin Registration Form
     let AdminRegisterForm = document.getElementById("AdminRegisterForm");
     if (AdminRegisterForm) {
         AdminRegisterForm.addEventListener("submit", function (event) {
             if (!collect_admin_register_data()) {
-                event.preventDefault();   // stop the form only when something is wrong
+                event.preventDefault();
             }
         });
     }
@@ -119,12 +124,8 @@ function validateUserEmail() {
     let email = document.getElementById("UserEmail").value;
     let Error = document.getElementById("UserEmailError");
 
-    if (email == "") {
+    if(email.trim() == "") {
         Error.innerHTML = "Please Enter The Email";
-        return false;
-    }
-    else if (!email.includes("@") || !email.includes(".")) {
-        Error.innerHTML = "Please Enter A Valid Email";
         return false;
     }
     else {
@@ -138,12 +139,8 @@ function validateUserPhone() {
     let phone = document.getElementById("UserPhone").value;
     let Error = document.getElementById("UserPhoneError");
 
-    if (phone == "") {
+    if (phone.trim() == "") {
         Error.innerHTML = "Please Enter The Phone Number";
-        return false;
-    }
-    else if (!/^01[0-9]{9}$/.test(phone)) {
-        Error.innerHTML = "Enter a valid 11-digit phone number";
         return false;
     }
     else {
@@ -169,7 +166,8 @@ function validateUserRole() {
 
 function validateUserStatus() {
 
-    let status = document.querySelector('input[name="status"]:checked');
+    //let status = document.querySelector('input[name="status"]:checked');
+    let status = document.querySelector('#userForm input[name="UserStatus"]:checked');
     let Error = document.getElementById("UserStatusError");
 
     if (status == null) {
@@ -189,12 +187,6 @@ function validateUserPassword() {
 
     if (password == "") {
         Error.innerHTML = "Please Enter A Password";
-        return false;
-    }
-    else if (password.length < 6 ||
-             !/[A-Za-z]/.test(password) ||
-             !/[0-9]/.test(password)) {
-        Error.innerHTML = "Password must have at least 6 characters, a letter and a number";
         return false;
     }
     else {
@@ -254,12 +246,8 @@ function validateEditUserEmail() {
     let email = document.getElementById("EditUserEmail").value;
     let Error = document.getElementById("EditUserEmailError");
 
-    if (email == "") {
+    if (email.trim() == "") {
         Error.innerHTML = "Please Enter The Email";
-        return false;
-    }
-    else if (!email.includes("@") || !email.includes(".")) {
-        Error.innerHTML = "Please Enter A Valid Email";
         return false;
     }
     else {
@@ -273,12 +261,8 @@ function validateEditUserPhone() {
     let phone = document.getElementById("EditUserPhone").value;
     let Error = document.getElementById("EditUserPhoneError");
 
-    if (phone == "") {
+    if (phone.trim() == "") {
         Error.innerHTML = "Please Enter The Phone Number";
-        return false;
-    }
-    else if (!/^01[0-9]{9}$/.test(phone)) {
-        Error.innerHTML = "Enter a valid 11-digit phone number";
         return false;
     }
     else {
@@ -304,7 +288,8 @@ function validateEditUserRole() {
 
 function validateEditUserStatus() {
 
-    let status = document.querySelector('input[name="editStatus"]:checked');
+    //let status = document.querySelector('input[name="editStatus"]:checked');
+    let status = document.querySelector('#editUserForm input[name="UserStatus"]:checked');
     let Error = document.getElementById("EditUserStatusError");
 
     if (status == null) {
@@ -322,20 +307,8 @@ function validateEditUserPassword() {
     let password = document.getElementById("EditUserPassword").value;
     let Error = document.getElementById("EditUserPasswordError");
 
-    if (password == "") {
-        Error.innerHTML = "";
-        return true;
-    }
-    else if (password.length < 6 ||
-             !/[A-Za-z]/.test(password) ||
-             !/[0-9]/.test(password)) {
-        Error.innerHTML = "Password must have at least 6 characters, a letter and a number";
-        return false;
-    }
-    else {
-        Error.innerHTML = "";
-        return true;
-    }
+    Error.innerHTML = "";
+    return true;
 }
 
 // Add Branch Validation
@@ -502,12 +475,8 @@ function validateAdmLoginEmail() {
     let email = document.getElementById("AdmLoginEmail").value;
     let Error = document.getElementById("AdmLoginEmailError");
 
-    if (email == "") {
+    if(email.trim() == "") {
         Error.innerHTML = "Please Enter Your Email";
-        return false;
-    }
-    else if (!email.includes("@") || !email.includes(".")) {
-        Error.innerHTML = "Please Enter A Valid Email";
         return false;
     }
     else {
@@ -521,7 +490,7 @@ function validateAdmLoginPassword() {
     let password = document.getElementById("AdmLoginPassword").value;
     let Error = document.getElementById("AdmLoginPasswordError");
 
-    if (password == "") {
+    if (password.trim() == "") {
         Error.innerHTML = "Please Enter Your Password";
         return false;
     }
@@ -540,7 +509,7 @@ function collect_admin_register_data() {
     let validPhone = validateAdmPhone();
     let validAge = validateAdmAge();
     //let validGender = validateAdmGender();
-    let validDepartment = validateAdmDepartment();
+   // let validDepartment = validateAdmDepartment();
     let validPassword = validateAdmPassword();
     let validConfirm = validateAdmConfirm();
     let validTerms = validateAdmTerms();
@@ -549,7 +518,8 @@ function collect_admin_register_data() {
 
     if (validName && validEmail && validPhone && validAge &&
         //validGender &&
-         validDepartment && validPassword &&
+         //validDepartment &&
+        validPassword &&
         validConfirm && validTerms) {
 
         msg.innerHTML = "Admin registration form is correct";
@@ -587,12 +557,8 @@ function validateAdmEmail() {
     let email = document.getElementById("AdmEmail").value;
     let Error = document.getElementById("AdmEmailError");
 
-    if (email == "") {
+    if (email.trim() == "") {
         Error.innerHTML = "Please Enter The Email";
-        return false;
-    }
-    else if (!email.includes("@") || !email.includes(".")) {
-        Error.innerHTML = "Please Enter A Valid Email";
         return false;
     }
     else {
@@ -606,12 +572,8 @@ function validateAdmPhone() {
     let phone = document.getElementById("AdmPhone").value;
     let Error = document.getElementById("AdmPhoneError");
 
-    if (phone == "") {
+    if (phone.trim() == "") {
         Error.innerHTML = "Please Enter The Phone Number";
-        return false;
-    }
-    else if (!/^01[0-9]{9}$/.test(phone)) {
-        Error.innerHTML = "Enter a valid 11-digit phone number";
         return false;
     }
     else {
@@ -625,7 +587,7 @@ function validateAdmAge() {
     let age = document.getElementById("AdmAge").value;
     let Error = document.getElementById("AdmAgeError");
 
-    if (age == "") {
+    if (age.trim() == "") {
         Error.innerHTML = "Please Enter The Age";
         return false;
     }
@@ -654,36 +616,28 @@ function validateAdmAge() {
 //     }
 // }
 
-function validateAdmDepartment() {
+// function validateAdmDepartment() {
 
-    let department = document.getElementById("AdmDepartment").value;
-    let Error = document.getElementById("AdmDepartmentError");
+//     let department = document.getElementById("AdmDepartment").value;
+//     let Error = document.getElementById("AdmDepartmentError");
 
-    if (department == "") {
-        Error.innerHTML = "Please Select A Department";
-        return false;
-    }
-    else {
-        Error.innerHTML = "";
-        return true;
-    }
-}
+//     if (department.trim() == "") {
+//         Error.innerHTML = "Please Select A Department";
+//         return false;
+//     }
+//     else {
+//         Error.innerHTML = "";
+//         return true;
+//     }
+// }
 
 function validateAdmPassword() {
 
     let password = document.getElementById("AdmPassword").value;
     let Error = document.getElementById("AdmPasswordError");
 
-    if (password == "") {
+    if (password.trim() == "") {
         Error.innerHTML = "Please Enter A Password";
-        return false;
-    }
-    else if (password.length < 8 ||
-             !/[a-z]/.test(password) ||
-             !/[A-Z]/.test(password) ||
-             !/[0-9]/.test(password) ||
-             !/[\W_]/.test(password)) {
-        Error.innerHTML = "Password must have at least 8 characters, an uppercase letter, a lowercase letter, a number and a special character";
         return false;
     }
     else {
@@ -698,7 +652,7 @@ function validateAdmConfirm() {
     let confirm = document.getElementById("AdmConfirm").value;
     let Error = document.getElementById("AdmConfirmError");
 
-    if (confirm == "") {
+    if (confirm.trim() == "") {
         Error.innerHTML = "Please Confirm The Password";
         return false;
     }

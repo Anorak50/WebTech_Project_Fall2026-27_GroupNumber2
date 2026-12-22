@@ -77,10 +77,10 @@ function validateGender($addUserGender)
     return "";
 }
 
-function validateDepartment($addUserRole)
+function validateRole($addUserRole)
 {
-    if (!in_array($addUserRole, ["Operations", "Finance", "Support"], true)) {
-        return "Department Is Required";
+    if (!in_array($addUserRole, ["admin", "manager", "driver", "customer"], true)) {
+        return "Role Is Required";
     }
     return "";
 }
@@ -113,13 +113,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["AddUser"]))
         
 
         $addUserNameError = validateName($addUserName);
-        $PhoneError = validatePhone($addUserPhone);
-        $EmailError = validateEmail($addUserEmail);
-        $AgeError = validateAge($addUserAge);
-        $GenderError = validateGender($addUserGender);
-        $DepartmentError = validateDepartment($addUserRole);
-        $PasswordError = validatePassword($addUserPassword);
-        $StatusError = validateStatus($addUserStatus);
+        $addUserPhoneError = validatePhone($addUserPhone);
+        $addUserEmailError = validateEmail($addUserEmail);
+        $addUserAgeError = validateAge($addUserAge);
+        $addUserGenderError = validateGender($addUserGender);
+        $addUserRoleError = validateRole($addUserRole);
+        $addUserPasswordError = validatePassword($addUserPassword);
+        $addUserStatusError = validateStatus($addUserStatus);
 
         if ($addUserNameError == "" && $addUserPhoneError == "" && $addUserEmailError == "" && $addUserAgeError == "" && $addUserGenderError == "" && $addUserRoleError == "" && $addUserPasswordError == "" && $addUserStatusError == "")
         {
