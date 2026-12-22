@@ -22,7 +22,7 @@ include "../../Controller/customerregistercontroller.php";
 
         <h1>Customer Registration Form</h1>
 
-        <form id="registrationForm" method="POST" action="" novalidate>
+        <form id="registrationForm" method="POST" action="" >
 
             <fieldset>
                 <legend>Customer Information</legend>

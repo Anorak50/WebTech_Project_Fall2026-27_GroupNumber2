@@ -32,7 +32,7 @@ include "../../Controller/bookingcontroller.php";
 
         <div class="booking-box">
 
-            <form method="POST" action="" novalidate>
+            <form method="POST" action="" >
                 <fieldset>
                     <legend>Booking Information</legend>
 

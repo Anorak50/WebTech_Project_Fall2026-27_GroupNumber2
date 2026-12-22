@@ -22,7 +22,7 @@ include "../../Controller/customerlogincontroller.php";
 
         <h1>Customer Login Form</h1>
 
-        <form id="loginForm" method="POST" action="" novalidate>
+        <form id="loginForm" method="POST" action="" >
 
             <fieldset>
                 <legend>Customer Login Information</legend>
