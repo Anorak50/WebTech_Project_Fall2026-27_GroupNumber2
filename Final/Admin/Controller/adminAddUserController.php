@@ -147,6 +147,24 @@ if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["AddUser"]))
             $Message = "Please fix the errors above";
         }
     }
+
+    //ajax
+    if(isset($_POST["checkUser"]))
+    {
+       $chkEmail = trim($_POST["addUserEmail"] ?? "");
+       $EmailError = validateEmail($chkEmail);
+       if($EmailError=="")
+        {
+            $db = new Database();
+            if($db->userExist($chkEmail))
+                {
+                    $EmailError ="Email is already registered";
+                }
+        }
+        echo $EmailError =="" ? "<span class= 'success'> Email Available  </span>" :$EmailError;
+        exit(); 
+
+    }
     //$Password = $ConfirmPassword = "";
 ?> 
 

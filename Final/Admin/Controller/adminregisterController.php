@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . "/../Model/db.php"; 
+
 function validateName($Name)
 {
     if($Name == "")
@@ -163,6 +164,23 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $Message = "Please fix the errors above";
         }
     }
+
+    //ajax check for existing email
+    if(isset($_POST["checkUser"]))
+    {
+       $chkEmail = trim($_POST["AdmEmail"] ?? "");
+       $EmailError = validateEmail($chkEmail);
+       if($EmailError=="")
+        {
+            $db = new Database();
+            if($db->userExist($chkEmail))
+                {
+                    $EmailError ="Email is already registered";
+                }
+        }
+        echo $EmailError =="" ? "<span class= 'success'> Email Available  </span>" :$EmailError;
+        exit(); 
+
+    }
     //$Password = $ConfirmPassword = "";
 ?> 
-

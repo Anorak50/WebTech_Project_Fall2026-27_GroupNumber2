@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Design/admin.css">
     <script src="../JS/admin.js" defer></script>
+    <script src="../JS/checkUser.js" defer></script>
     <title>Admin - Dashboard</title>
 </head>
 <body>
@@ -106,7 +107,7 @@
         <input type="text" id="addUserName" name="Name" value="<?php echo htmlspecialchars($addUserName); ?>">
         <p id="addUserNameError" class="error"><?php echo htmlspecialchars($addUserNameError); ?></p>
         <label for="addUserEmail"> Email</label>
-        <input type="email" id="addUserEmail" name="Email" value="<?php echo htmlspecialchars($addUserEmail); ?>">
+        <input type="email" id="addUserEmail" name="Email" value="<?php echo htmlspecialchars($addUserEmail); ?>" oninput="checkAddUser()">
         <p id="addUserEmailError" class="error"><?php echo htmlspecialchars($addUserEmailError); ?></p>
         <label for="addUserPhone"> Phone</label>    
         <input type="text" id="addUserPhone" name="Phone" value="<?php echo htmlspecialchars($addUserPhone); ?>">

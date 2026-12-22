@@ -8,6 +8,7 @@ include "../../Controller/adminregisterController.php";
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/admin.css">
         <script src="../JS/admin.js" defer></script>
+        <script src="../JS/checkUser.js" defer></script>
         <title> Admin - Register Admin </title>
     </head>
     <body>
@@ -16,13 +17,12 @@ include "../../Controller/adminregisterController.php";
     <div class="topbar"> 
        <div class="menu">
             <div class="logo"><h2>Wayfare</h2><p>Welcome to Wayfare</p></div>
-                <!-- <a href="admin.php">Home</a> -->
+                <a href="admin.php">Home</a>
         </div>
     </div>
             <!-- Content -->
             <div class="content2">
-                <!-- <p id="msg" class="message"></p> -->
-
+                
                 <!-- registration form -->
                 <form id="AdminRegisterForm" class="panel" method="POST" novalidate>
                     <h3> Register a new admin </h3>
@@ -30,7 +30,7 @@ include "../../Controller/adminregisterController.php";
                         <input type="text" id="AdmName" name="Name" value="<?php echo htmlspecialchars($Name); ?>">
                     <p id="AdmNameError" class="error"><?php echo htmlspecialchars($NameError); ?></p>
                     <label for="AdmEmail"> Email</label>
-                        <input type="email" id="AdmEmail" name="Email" value="<?php echo htmlspecialchars($Email); ?>">
+                        <input type="email" id="AdmEmail" name="Email" value="<?php echo htmlspecialchars($Email); ?>" oninput="checkUser()">
                     <p id="AdmEmailError" class="error"><?php echo htmlspecialchars($EmailError); ?></p>
                     <label for="AdmPhone"> Phone</label>    
                         <input type="text" id="AdmPhone" name="Phone" value="<?php echo htmlspecialchars($Phone); ?>">
