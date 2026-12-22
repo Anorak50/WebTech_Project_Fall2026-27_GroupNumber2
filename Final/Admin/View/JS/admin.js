@@ -11,6 +11,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // Edit User Form
+    let editUserForm = document.getElementById("editUserForm");
+    if (editUserForm)
+    {
+        editUserForm.addEventListener("submit", function (event)
+        {
+            // If Find User is pressed, do not run edit validation
+            if (event.submitter && event.submitter.name === "FindUser")
+            {
+                return;
+            }
+            // Run validation only when Update User is pressed
+            if (event.submitter && event.submitter.name === "UpdateUser")
+            {
+                if (!collect_edit_user_data())
+                {
+                    event.preventDefault();
+                }
+            }
+        });   
+    }
+
+
+
 
     // Add Branch Form
     let branchForm = document.getElementById("branchForm");
