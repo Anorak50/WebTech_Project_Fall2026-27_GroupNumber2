@@ -14,9 +14,9 @@ require_once __DIR__ . "/../../Controller/managerloginController.php";
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../../../Dashboard/View/Pages/index.html"> Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.php"> Wayfare </a>
             <div class="menu">
-                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="managerregister.php"> Register </a>
             </div>
         </div>
