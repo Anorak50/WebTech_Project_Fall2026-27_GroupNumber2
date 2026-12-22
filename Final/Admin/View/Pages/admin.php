@@ -1,25 +1,41 @@
 <?php include "../../Controller/AdminAuthController.php"; ?>
+<?php include "../../Controller/adminAddUserController.php"; ?>
+<?php include "../../Controller/editUserController.php"; ?>
+<?php include "../../Controller/userListController.php"; ?>
+<?php include "../../Controller/dashboardController.php"; ?>
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Design/admin.css">
-    <script src="../JS/admin.js" defer></script>
+    <!-- <script src="../JS/admin.js" defer></script> -->
     <title>Admin - Dashboard</title>
 </head>
 <body>
 
-    <!-- Topbar -->
-    <div class="topbar">
-       <a class="logo"> <img src="../Image/car.jpg" alt="Wayfare logo">Wayfare</a> 
-       <div class="menu">
-                <a href="../index.php">Home</a>
-                <a href="admin.php">My Portal</a>
-                <span class="muted"><?php echo htmlspecialchars($AdminName); ?> (admin)</span>
-        </div>
-        <a href="../../Controller/LogoutController.php" id="logoutBtn"> Logout </a>
+   <!-- Topbar -->
+<div class="topbar">
+
+    <div class="logo">
+        <h2>Wayfare</h2>
+        <p>My Portal</p>
     </div>
+
+    <div class="topbar-nav">
+        <div class="menu">
+            <a href="admin.php">Home</a>
+            <span class="muted">
+                <?php echo htmlspecialchars($AdminName); ?> (admin)
+            </span>
+        </div>
+
+        <a href="../../Controller/LogoutController.php" id="logoutBtn">
+            Logout
+        </a>
+    </div>
+
+</div>
 
 
     <!-- Sidebar -->
@@ -41,19 +57,19 @@
         <h3>Dashboard</h3>
         <div class="stats">
             <div>
-                <b>6</b>
+                <b><?php echo htmlspecialchars($dashboardStats['total_users']); ?></b>
                 Users
             </div>
             <div>
-                <b>6</b>
+                <b><?php echo htmlspecialchars($dashboardStats['total_cars']); ?></b>
                 Cars
             </div>
             <div>
-                <b>5</b>
+                <b><?php echo htmlspecialchars($dashboardStats['total_bookings']); ?></b>
                 Bookings
             </div>
             <div>
-                <b>$120</b>
+                <b>$<?php echo htmlspecialchars($dashboardStats['total_revenue']); ?></b>
                 Revenue (completed)
             </div>
         </div>
@@ -62,9 +78,6 @@
     <!-- User Table -->
     <div class="panel">
         <h3>Users</h3>
-        <p class="muted">
-            Click a row to select it, then use a button under the table.
-        </p>
         <div class="tablebox">
             <table id="userTable" class="pick">
                 <tr>
@@ -74,159 +87,148 @@
                     <th>Role</th>
                     <th>Status</th>
                 </tr>
-                <tr>
-                    <td>Sadia Admin</td>
-                    <td>admin@wf.com</td>
-                    <td>01700000001</td>
-                    <td>Admin</td>
-                    <td><span class="badge st-active">active</span></td>
-                </tr>
-                <tr>
-                    <td>Mehedi Manager</td>
-                    <td>manager@wf.com</td>
-                    <td>01700000002</td>
-                    <td>Manager</td>
-                    <td><span class="badge st-active">active</span></td>
-                </tr>
-                <tr>
-                    <td>Rafi Driver</td>
-                    <td>driver@wf.com</td>
-                    <td>01700000003</td>
-                    <td>Driver</td>
-                    <td><span class="badge st-active">active</span></td>
-                </tr>
-                <tr>
-                    <td>Tania Driver</td>
-                    <td>tania@wf.com</td>
-                    <td>01700000004</td>
-                    <td>Driver</td>
-                    <td><span class="badge st-active">active</span></td>
-                </tr>
-                <tr>
-                    <td>Nila Customer</td>
-                    <td>customer@wf.com</td>
-                    <td>01700000005</td>
-                    <td>Customer</td>
-                    <td><span class="badge st-active">active</span></td>
-                </tr>
-                <tr>
-                    <td>Old Customer</td>
-                    <td>old@wf.com</td>
-                    <td>01700000007</td>
-                    <td>Customer</td>
-                    <td><span class="badge st-inactive">inactive</span></td>
-                </tr>
+                <?php foreach ($userList as $user) { ?>
+                    <tr>
+                        <td><?php echo htmlspecialchars($user["name"]); ?></td>
+                        <td><?php echo htmlspecialchars($user["email"]); ?></td>
+                        <td><?php echo htmlspecialchars($user["phone"]); ?></td>
+                        <td><?php echo htmlspecialchars($user["role"]); ?></td>
+                        <td><?php echo htmlspecialchars($user["status"]); ?></td>
+                    </tr>
+                <?php } ?>
             </table>
-        </div>
-        <div class="actions">
-            <button class="btn-grey" id="EditUserButton">Edit</button>
-            <button class="btn-grey" id="ToggleUserButton">Activate / Deactivate</button>
-            <button class="btn-red" id="DeleteUserButton">Delete</button>
         </div>
     </div>
     <!-- Add User Form -->
-    <form id="userForm" class="panel" novalidate>
+    <form id="userForm" class="panel" method="POST" novalidate>
         <h3>Add user</h3>
-        <label for="UserName">Full name
-            <input type="text" id="UserName" placeholder="Enter The Name">
-        </label>
-        <p id="UserNameError" class="error"></p>
-        <label for="UserEmail">Email
-            <input type="email" id="UserEmail" placeholder="Enter The Email">
-        </label>
-        <p id="UserEmailError" class="error"></p>
-        <label for="UserPhone">Phone
-            <input type="text" id="UserPhone" placeholder="01XXXXXXXXX">
-        </label>
-        <p id="UserPhoneError" class="error"></p>
-        <div class="radiogroup">           <!-- gender needs to be added for database accuracy -->
-                        <label><input type="radio" name="Gender" value="Male" <?php if ($Gender === "Male") echo "checked"; ?>> Male</label>
-                        <label><input type="radio" name="Gender" value="Female" <?php if ($Gender === "Female") echo "checked"; ?>> Female</label>
-                        <label><input type="radio" name="Gender" value="Other" <?php if ($Gender === "Other") echo "checked"; ?>> Other</label>
-        </div>
-        <label for="UserRole">Role
-            <select id="UserRole">
-                <option value="">Select a role</option>
-                <option value="customer">Customer</option>
-                <option value="driver">Driver</option>
-                <option value="manager">Manager</option>
-                <option value="admin">Admin</option>
-            </select>
-        </label>
-        <p id="UserRoleError" class="error"></p>
-        <label>Status</label>
+        <label for="addUserName">Full name</label>
+        <input type="text" id="addUserName" name="Name" value="<?php echo htmlspecialchars($addUserName); ?>">
+        <p id="addUserNameError" class="error"><?php echo htmlspecialchars($addUserNameError); ?></p>
+        <label for="addUserEmail"> Email</label>
+        <input type="email" id="addUserEmail" name="Email" value="<?php echo htmlspecialchars($addUserEmail); ?>">
+        <p id="addUserEmailError" class="error"><?php echo htmlspecialchars($addUserEmailError); ?></p>
+        <label for="addUserPhone"> Phone</label>    
+        <input type="text" id="addUserPhone" name="Phone" value="<?php echo htmlspecialchars($addUserPhone); ?>">
+        <p id="addUserPhoneError" class="error"><?php echo htmlspecialchars($addUserPhoneError); ?></p>
+        <label for="addUserAge"> Age</label>
+                        <input type="number" id="addUserAge" name="Age" value="<?php echo htmlspecialchars($addUserAge); ?>">
+                    <p id="addUserAgeError" class="error"><?php echo htmlspecialchars($addUserAgeError); ?></p>
+        <label for="addUserGender"> Gender</label>
         <div class="radiogroup">
-            <label>
-                <input type="radio" name="status" value="active">
-                Active
-            </label>
-            <label>
-                <input type="radio" name="status" value="inactive">
-                Inactive
-            </label>
+                        <label><input type="radio" name="Gender" value="Male" <?php if ($addUserGender === "Male") echo "checked"; ?>> Male</label>
+                        <label><input type="radio" name="Gender" value="Female" <?php if ($addUserGender === "Female") echo "checked"; ?>> Female</label>
+                        <label><input type="radio" name="Gender" value="Other" <?php if ($addUserGender === "Other") echo "checked"; ?>> Other</label>
         </div>
-        <p id="UserStatusError" class="error"></p>
-        <label for="UserPassword">Password
-            <input type="password" id="UserPassword"
-                placeholder="At least 6 characters, a letter and a number">
-        </label>
-        <p id="UserPasswordError" class="error"></p>
+        <p id="addUserGenderError" class="error"><?php echo htmlspecialchars($addUserGenderError); ?></p>
+        <label for="addUserRole"> Role</label>
+                        <select id="addUserRole" name ="Role">
+                            <option value=""> Select a role </option>
+                            <option value="admin" <?php if ($addUserRole === "admin") echo "selected"; ?>> Admin </option>
+                            <option value="manager" <?php if ($addUserRole === "manager") echo "selected"; ?>> Manager </option>
+                            <option value="driver" <?php if ($addUserRole === "driver") echo "selected"; ?>> Driver </option>
+                            <option value="customer" <?php if ($addUserRole === "customer") echo "selected"; ?>> Customer </option>
 
-        <input type="submit" class="btn" value="Add user">
+                        </select>
+
+        <label for="UserStatus"> Status</label>
+        <div class="radiogroup">
+                        <label><input type="radio" name="UserStatus" value="active" <?php if ($addUserStatus === "active") echo "checked"; ?>> Active</label>
+                        <label><input type="radio" name="UserStatus" value="inactive" <?php if ($addUserStatus === "inactive") echo "checked"; ?>> Inactive</label>
+        </div>
+        <label for="addUserPassword"> Password</label>
+        <input type="password" id="addUserPassword" name="password" value="<?php echo htmlspecialchars($addUserPassword); ?>">
+        <p id="addUserPasswordError" class="error"><?php echo htmlspecialchars($addUserPasswordError); ?></p>
+
+        <input type="submit" class="btn" name="AddUser" value="Add user">
         <input type="reset" class="btn-grey" value="Reset">
 
     </form>
     <!-- Edit User Form -->
-    <form id="editUserForm" class="panel" novalidate>
+    <form id="editUserForm" class="panel" method="POST" novalidate>
         <h3>Edit user</h3>
+
+        <input type="hidden" name="EditUserID"
+        value="<?php echo $editUserID; ?>">
+
+        <label for="EditUserSearchEmail">User Email</label>
+        <input type="email" id="EditUserSearchEmail"
+        name="SearchEmail"
+        value="<?php echo htmlspecialchars($searchEmail ?? ''); ?>"
+        placeholder="Enter user's email">
+        <br>
+        <input type="submit" name="FindUser"
+        class="btn" value="Find User">
+        <p class="error">
+        <?php echo $editUserError ?? ''; ?></p>
+
+        <hr>
+
         <label for="EditUserName">Full name
-            <input type="text" id="EditUserName"
-                value="Rafi Driver" placeholder="Enter The Name">
+            <input type="text" id="EditUserName" name="EditName"
+            value="<?php echo htmlspecialchars($editUserName ?? ''); ?>" placeholder="Enter The Name">
         </label>
-        <p id="EditUserNameError" class="error"></p>
+        <p id="EditUserNameError" class="error">
+        <?php echo $editUserNameError ?? ''; ?></p>
         <label for="EditUserEmail">Email
-            <input type="email" id="EditUserEmail"
-                value="driver@wf.com" placeholder="Enter The Email">
+        <input
+        type="email"
+        id="EditUserEmail"
+        name="EditEmail"
+        value="<?php echo htmlspecialchars($editUserEmail ?? ''); ?>"
+        placeholder="Enter The Email">
         </label>
-        <p id="EditUserEmailError" class="error"></p>
+        <p id="EditUserEmailError" class="error">
+        <?php echo $editUserEmailError ?? ''; ?></p>
         <label for="EditUserPhone">Phone
-            <input type="text" id="EditUserPhone"
-                value="01700000003" placeholder="01XXXXXXXXX">
+            <input type="text" id="EditUserPhone" name="EditPhone"
+                value="<?php echo htmlspecialchars($editUserPhone ?? ''); ?>" placeholder="01XXXXXXXXX">
         </label>
-        <p id="EditUserPhoneError" class="error"></p>
+        <p id="EditUserPhoneError" class="error">
+        <?php echo $editUserPhoneError ?? ''; ?></p>
+         <label for="EditUserAge">Age
+        <input type="number" id="EditUserAge" name="EditAge"
+            value="<?php echo htmlspecialchars($editUserAge ?? ''); ?>"
+            placeholder="Enter age"></label>
+    <p id="EditUserAgeError" class="error">
+        <?php echo $editUserAgeError ?? ''; ?>
+    </p>
         <label for="EditUserRole">Role
-            <select id="EditUserRole">
+            <select id="EditUserRole" name="Role">
                 <option value="">Select a role</option>
-                <option value="customer">Customer</option>
-                <option value="driver" selected>Driver</option>
-                <option value="manager">Manager</option>
-                <option value="admin">Admin</option>
+                <option value="customer" <?php if (($editUserRole ?? '') == "customer") echo "selected"; ?>>Customer</option>
+                <option value="driver" <?php if (($editUserRole ?? '') == "driver") echo "selected"; ?>>Driver</option>
+                <option value="manager" <?php if (($editUserRole ?? '') == "manager") echo "selected"; ?>>Manager</option>
+                <option value="admin" <?php if (($editUserRole ?? '') == "admin") echo "selected"; ?>>Admin</option>
             </select>
         </label>
-        <p id="EditUserRoleError" class="error"></p>
+        <p id="EditUserRoleError" class="error">
+        <?php echo $editUserRoleError ?? ''; ?></p>    
         <label>Status</label>
         <div class="radiogroup">
             <label>
-                <input type="radio" name="editStatus"
-                    value="active" checked>
+                <input type="radio" name="UserStatus"
+                    value="active" <?php if (($editUserStatus ?? '') == "active") echo "checked"; ?>>
                 Active
             </label>
             <label>
-                <input type="radio" name="editStatus"
-                    value="inactive">
+                <input type="radio" name="UserStatus"
+                    value="inactive" <?php if (($editUserStatus ?? '') == "inactive") echo "checked"; ?>>
                 Inactive
             </label>
         </div>
-        <p id="EditUserStatusError" class="error"></p>
+        <p id="EditUserStatusError" class="error">
+        <?php echo $editUserStatusError ?? ''; ?></p>
         <label for="EditUserPassword">
             New password (leave empty to keep the old one)
-            <input type="password" id="EditUserPassword"
-                placeholder="At least 6 characters, a letter and a number">
+            <input type="password" id="EditUserPassword" name="EditPassword"
+                placeholder="At least 8 characters, a letter and a number">
         </label>
-        <p id="EditUserPasswordError" class="error"></p>
+        <p id="EditUserPasswordError" class="error">
+        <?php echo $editUserPasswordError ?? ''; ?></p>
 
 
-        <input type="submit" class="btn" value="Update user">
+        <input type="submit" class="btn" name="UpdateUser" value="Update user">
         <input type="reset" class="btn-grey" value="Cancel">
 
     </form>

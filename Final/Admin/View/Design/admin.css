@@ -13,41 +13,57 @@ body{
 }
 
 /* Topbar */
-.topbar{
-    padding: 10px 20px;
+.topbar {
+    padding: 15px 20px;
     background-color: white;
     border-bottom: 1px solid #dfe3ea;
-    overflow: auto;
-    text-align: right;
 }
 
-#logoutBtn{
-    display: inline-block;
-    margin-top: 6px;
-    margin-left: 20px;
-}
+/* Wayfare heading */
 .logo{
     color: #1f6feb;
-    font-size: 20px;
+    text-align: center;
+    width: 100%;
+}
+.logo h2 {
+    margin: 0;
+    font-size: 28px;
     font-weight: bold;
-    float: left;
+}
+.logo p {
+    margin: 3px 0 0;
+    font-size: 14px;
 }
 
-.logo img{
-    height: 28px;
+/* Navigation below heading */
+.topbar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
 }
 
-.menu{
-    display: inline-block;
-    margin-top: 6px;
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.menu a{
-    margin-right: 18px;
+.menu a {
     color: #1a2233;
+    text-decoration: none;
 }
 
-.menu a:hover{
+.menu a:hover {
+    color: #1f6feb;
+}
+
+#logoutBtn {
+    color: #1a2233;
+    text-decoration: none;
+}
+#logoutBtn:hover {
     color: #1f6feb;
 }
 
@@ -103,24 +119,20 @@ h2, h3{
     font-weight: bold;
 }
 
-.logo img {
-    height: 28px;
-}
-
-.menu {   /* menu links side by side */
+/* .menu {   
     display: flex;
     align-items: center;
     gap: 18px;
-}
+} */
 
-.menu a {
+/* .menu a {
     color: #1a2233;
     text-decoration: none;
 }
 
 .menu a:hover {
     color: #1f6feb;
-}
+} */
 
 /* ===== dashboard boxes ===== */
 .stats {
@@ -281,12 +293,50 @@ select{
     color: #667085;
     text-align: center;
 }
-/* .logo{
-    height: 45px;
-    width: auto;
-    vertical-align: middle;
-} */
 #adminregister{
     padding: 30px;
     text-align: center;
+}
+/* Final topbar layout */
+.topbar {
+    display: block;
+    padding: 15px 20px;
+    text-align: left;
+    overflow: visible;
+}
+
+.topbar .logo {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #1f6feb;
+}
+
+.topbar .logo h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.topbar .logo p {
+    margin: 3px 0 0;
+    font-size: 14px;
+}
+
+.topbar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.topbar-nav .menu {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+}
+
+.topbar-nav #logoutBtn {
+    display: inline-block;
+    margin: 0;
 }

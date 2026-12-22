@@ -13,11 +13,10 @@ include "../../Controller/adminloginController.php";
     <body>
         <!-- Topbar -->
     <div class="topbar">
-       <a class="logo"> <img src="../Image/car.jpg" alt="Wayfare logo">Wayfare</a> 
        <div class="menu">
-                <a href="../index.php">Home</a>
+            <div class="logo"><h2>Wayfare</h2><p>Welcome to Wayfare</p></div>
+                <!-- <a href="admin.php">Home</a> -->
         </div>
-        <a href="adminlogin.php" id="logoutBtn"> Logout </a>
     </div>
                 <!-- login form -->
                 <form id="adminLoginForm" class="panel" method="POST" novalidate>

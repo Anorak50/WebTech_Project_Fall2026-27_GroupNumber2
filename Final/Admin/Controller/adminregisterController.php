@@ -148,7 +148,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             } 
             else if($db->createAdmin($Name, $Email, $Phone, (int)$Age, $Gender, $Department, $Password))
             { 
-                $Message = "Admin registered successfully!";
+                $Message = "Admin registered successfully! Kindly login to continue.";
                 $MessageColor = "green";
                 $Name = $Email = $Phone = $Age = $Gender = $Department = "";
                 $Terms = false;

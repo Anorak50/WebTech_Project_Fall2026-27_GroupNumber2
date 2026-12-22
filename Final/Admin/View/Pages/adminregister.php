@@ -13,12 +13,11 @@ include "../../Controller/adminregisterController.php";
     <body>
 
        <!-- Topbar -->
-    <div class="topbar">
-       <a class="logo"> <img src="../Image/car.jpg" alt="Wayfare logo">Wayfare</a> 
+    <div class="topbar"> 
        <div class="menu">
-                <a href="../index.php">Home</a>
+            <div class="logo"><h2>Wayfare</h2><p>Welcome to Wayfare</p></div>
+                <!-- <a href="admin.php">Home</a> -->
         </div>
-        <a href="adminlogin.php"> Login </a>
     </div>
             <!-- Content -->
             <div class="content2">
@@ -69,6 +68,9 @@ include "../../Controller/adminregisterController.php";
                     <input type="reset" class="btn-grey" value="Reset">
 
                      <p id="msg" class="message" style="color: <?php echo $MessageColor; ?>;"><?php echo htmlspecialchars($Message); ?></p>
+
+                     <br>
+                     <p>Already have an account? <a href="adminlogin.php" id="adminloginbtn"> Login </a> </p>
                 </form>
             </div>
     </body>

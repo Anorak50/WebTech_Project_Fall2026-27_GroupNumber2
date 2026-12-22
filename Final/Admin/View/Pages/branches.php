@@ -1,29 +1,45 @@
+<?php include "../../Controller/AdminAuthController.php"; ?>
+<?php include "../../Controller/addBranchController.php"; ?>
+<?php include "../../Controller/editBranchController.php"; ?>
+<?php include "../../Controller/bookingFilterController.php"; ?>
+<?php include "../../Controller/branchListController.php"; ?>
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Design/admin.css">
-    <script src="../JS/admin.js" defer></script>
+    <!-- <script src="../JS/admin.js" defer></script> -->
     <title>Admin - Dashboard</title>
 </head>
 <body>
     <!-- Topbar -->
-    <div class="topbar">
-      <a class="logo"> <img src="../Image/car.jpg" alt="Wayfare logo">Wayfare</a> 
-       <div class="menu">
-                <a href="../index.html">Home</a>
-                <a href="admin.html">My Portal</a>
-                <span class="muted">Ark Admin (admin)</span>
-        </div>
-        <a href="adminlogin.html" id="logoutBtn"> Logout </a>
+    <!-- Topbar -->
+<div class="topbar">
+
+    <div class="logo">
+        <h2>Wayfare</h2>
+        <p>Edit Branches Info</p>
     </div>
+
+    <div class="topbar-nav">
+        <div class="menu">
+            <a href="admin.php">Home</a>
+            <span class="muted">Ark Admin (admin)</span>
+        </div>
+
+        <a href="../../Controller/LogoutController.php" id="logoutBtn">
+            Logout
+        </a>
+    </div>
+
+</div>
 
     <!-- SIDEBAR -->
     <div class="side">
-        <a href="admin.html"> Dashboard and users </a>
-        <a class="active" href="branches.html"> Branches and bookings </a>
-        <!-- <a href="adminregister.html"> Register admin </a> -->
+        <a href="admin.php"> Dashboard and users </a>
+        <a class="active" href="branches.php"> Branches and bookings </a>
+        <!-- <a href="adminregister.php"> Register admin </a> -->
     </div>
 
     <!-- Content  -->
@@ -40,82 +56,82 @@
                         <th>City</th>
                         <th>Cars</th>
                     </tr>
-                    <tr>
-                        <td>Airport Branch</td>
-                        <td>Dhaka</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Downtown Branch</td>
-                        <td>Chattogram</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Lake Branch</td>
-                        <td>Sylhet</td>
-                        <td>1</td>
-                    </tr>
+                    <?php foreach ($branchList as $branch) { ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($branch["name"]); ?></td>
+                            <td><?php echo htmlspecialchars($branch["city"]); ?></td>
+                            <td><?php echo htmlspecialchars($branch["total_cars"]); ?></td>
+                        </tr>
+                    <?php } ?>
             </table>
-        </div>
-
-        <div class="actions">
-            <button type="button" class="btn" id="EditBranchButton">Edit Selected</button>
-            <button type="button" class="btn btn-red" id="DeleteBranchButton">Delete Selected</button>
         </div>
     </div>
 
     <!-- Add Branch -->
-    <form id="branchForm" class="panel" novalidate>
+    <form id="branchForm" class="panel" method="POST" novalidate>
         <h2>Add Branch</h2>
 
         <label for="BranchName">Branch Name</label>
-        <input type="text" id="BranchName" name="BranchName">
-        <small id="BranchNameError" class="error"></small>
+        <input type="text" id="BranchName" name="BranchName" value="<?php echo htmlspecialchars($branchName); ?>">
+
 
         <label for="BranchCity">City</label>
-        <input type="text" id="BranchCity" name="BranchCity">
-        <small id="BranchCityError" class="error"></small>
+        <input type="text" id="BranchCity" name="BranchCity" value="<?php echo htmlspecialchars($branchCity); ?>">
+        <p id="BranchCityError" class="error"><?php echo $branchError; ?></p>
 
-        <button type="submit" class="btn">Add Branch</button>
+        <input type="submit" class="btn" name="AddBranch" value="Add Branch"></button>
     </form>
 
     <!-- Edit Branch -->
-    <form id="editBranchForm" class="panel" novalidate>
+    <form id="editBranchForm" class="panel" method="POST" novalidate>
         <h2>Edit Branch</h2>
 
+        <label for="SearchBranchID">Branch ID</label>
+        <input type="number" id="SearchBranchID" name="SearchBranchID" value="<?php echo htmlspecialchars($searchBranchID); ?>" placeholder="Enter Branch ID">
+        <input type="submit" class="btn" name="FindBranch" value="Find Branch">
+        <p class="error"> <?php echo $editBranchError; ?></p>
+        <hr>
+
+        <input type="hidden" name="EditBranchID" value="<?php echo $editBranchID; ?>">
+
+
         <label for="EditBranchName">Branch Name</label>
-        <input type="text" id="EditBranchName" name="EditBranchName">
-        <small id="EditBranchNameError" class="error"></small>
+        <input type="text" id="EditBranchName" name="EditBranchName" value="<?php echo htmlspecialchars($editBranchName); ?>">
 
         <label for="EditBranchCity">City</label>
-        <input type="text" id="EditBranchCity" name="EditBranchCity">
-        <small id="EditBranchCityError" class="error"></small>
+        <input type="text" id="EditBranchCity" name="EditBranchCity" value="<?php echo htmlspecialchars($editBranchCity); ?>">
 
-        <button type="submit" class="btn">Update Branch</button>
+        <p class="error"> <?php echo $updateBranchError; ?></p>
+
+
+        <input type="submit" class="btn" name="UpdateBranch" value="Update Branch"></button>
     </form>
 
     <!-- Booking Filter -->
-    <form id="bookingFilterForm" class="panel">
+    <form id="bookingFilterForm" class="panel" method="POST" novalidate>
         <h2>Filter Bookings</h2>
 
         <label for="BookingStatus">Booking Status</label>
         <select id="BookingStatus" name="BookingStatus">
-            <option value="">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Approved">Approved</option>
-            <option value="Started">Started</option>
-            <option value="Completed">Completed</option>
+            <option value="" <?php if ($bookingStatus == "") echo "selected"; ?>>All Statuses</option>
+            <option value="Pending" <?php if ($bookingStatus == "Pending") echo "selected"; ?>>Pending</option>
+            <option value="Approved" <?php if ($bookingStatus == "Approved") echo "selected"; ?>>Approved</option>
+            <option value="Rejected" <?php if ($bookingStatus == "Rejected") echo "selected"; ?>>Rejected</option>
+            <option value="Cancelled" <?php if ($bookingStatus == "Cancelled") echo "selected"; ?>>Cancelled</option>
+            <option value="Started" <?php if ($bookingStatus == "Started") echo "selected"; ?>>Started</option>
+            <option value="Completed" <?php if ($bookingStatus == "Completed") echo "selected"; ?>>Completed</option>
         </select>
 
         <label for="BookingFrom">From Date</label>
-        <input type="date" id="BookingFrom" name="BookingFrom">
+        <input type="date" id="BookingFrom" name="BookingFrom" value="<?php echo htmlspecialchars($bookingFrom); ?>">
 
         <label for="BookingTo">To Date</label>
-        <input type="date" id="BookingTo" name="BookingTo">
+        <input type="date" id="BookingTo" name="BookingTo" value="<?php echo htmlspecialchars($bookingTo); ?>">
 
-        <small id="BookingDateError" class="error"></small>
+        <p class="error"> <?php echo $bookingError; ?></p>
+        <br>
 
-        <button type="submit" class="btn">Apply Filter</button>
+        <input type="submit" class="btn" value="Apply Filter" name="ApplyFilter"></button>
     </form>
 
     <!-- Bookings -->
@@ -133,51 +149,30 @@
                         <th>Amount</th>
                         <th>Status</th>
                     </tr>
+                <?php if (!empty($bookingList))
+                { ?>
+                <?php foreach ($bookingList as $booking)
+                { ?>
                     <tr>
-                        <td>B001</td>
-                        <td>Nila Customer</td>
-                        <td>Toyota Corolla</td>
-                        <td>Airport Branch</td>
-                        <td>2026-01-10</td>
-                        <td>$120</td>
-                        <td><span class="badge st-Completed">Completed</span></td>
+                        <td><?php echo htmlspecialchars($booking["booking_id"]); ?></td>
+                        <td><?php echo htmlspecialchars($booking["customer_name"]); ?></td>
+                        <td><?php echo htmlspecialchars($booking["car_name"]); ?></td>
+                        <td><?php echo htmlspecialchars($booking["branch_name"] ?? "Unassigned"); ?></td>
+                        <td><?php echo htmlspecialchars($booking["booking_date"]); ?></td>
+                        <td>$<?php echo htmlspecialchars($booking["total_amount"]); ?></td>
+                        <td>
+                            <span class="badge st-<?php echo htmlspecialchars($booking["status"]); ?>">
+                            <?php echo htmlspecialchars($booking["status"]); ?>
+                            </span>
+                        </td>
                     </tr>
+        <?php   } ?>
+
+        <?php } else { ?>
                     <tr>
-                        <td>B002</td>
-                        <td>Customer 2</td>
-                        <td>Honda Civic</td>
-                        <td>Downtown Branch</td>
-                        <td>2026-01-12</td>
-                        <td>$150</td>
-                        <td><span class="badge st-Pending">Pending</span></td>
+                        <td colspan="7">No bookings found.</td>
                     </tr>
-                    <tr>
-                        <td>B003</td>
-                        <td>Customer 3</td>
-                        <td>Toyota Axio</td>
-                        <td>Lake Branch</td>
-                        <td>2026-01-14</td>
-                        <td>$100</td>
-                        <td><span class="badge st-Approved">Approved</span></td>
-                    </tr>
-                    <tr>
-                        <td>B004</td>
-                        <td>Customer 4</td>
-                        <td>Nissan X-Trail</td>
-                        <td>Airport Branch</td>
-                        <td>2026-01-16</td>
-                        <td>$180</td>
-                        <td><span class="badge st-Started">Started</span></td>
-                    </tr>
-                    <tr>
-                        <td>B005</td>
-                        <td>Customer 5</td>
-                        <td>Honda City</td>
-                        <td>Downtown Branch</td>
-                        <td>2026-01-18</td>
-                        <td>$90</td>
-                        <td><span class="badge st-Pending">Pending</span></td>
-                    </tr>
+                <?php } ?>
             </table>
         </div>
     </div>
