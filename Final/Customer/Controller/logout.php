@@ -2,6 +2,6 @@
 session_start();
 session_unset();
 session_destroy();
-header("Location: ../View/index.php");
+header("Location: ../../../Dashboard/View/Pages/index.php");
 exit();
 ?>

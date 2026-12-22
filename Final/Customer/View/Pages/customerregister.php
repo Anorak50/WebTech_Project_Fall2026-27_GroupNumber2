@@ -111,7 +111,7 @@ include "../../Controller/customerregistercontroller.php";
         </form>
 
         <div class="backtopage">
-         <a href="../index.php" class="btn4">Back to Main Page</a>
+         <a href="../../../Dashboard/View/Pages/index.php" class="btn4">Back to Main Page</a>
         </div>
 
     </div>
