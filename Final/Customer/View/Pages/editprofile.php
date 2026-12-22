@@ -35,7 +35,7 @@ include "../../Controller/editprofilecontroller.php";
             <img src="../customerimages/profileedit.jpg" id="logoimg">
         </div>
 
-        <form id="editProfileForm" method="POST" action="" novalidate>
+        <form id="editProfileForm" method="POST" action="">
 
             <fieldset>
                 <legend>Personal Information</legend>
