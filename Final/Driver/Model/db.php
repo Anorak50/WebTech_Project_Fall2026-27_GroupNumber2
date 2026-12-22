@@ -96,7 +96,7 @@ class Database{
     public function loginDriver($username, $password)
     {   
         $role="driver";
-        $sql = "SELECT user_id, name, username, password_hash FROM users WHERE username = ? AND role =?";
+        $sql = "SELECT user_id, name, username, password_hash FROM users WHERE username = ? AND role =? AND status = 'active'";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("ss", $username, $role);
         $stmt->execute();

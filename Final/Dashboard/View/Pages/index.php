@@ -34,7 +34,7 @@ include "../../Controller/dashboardcontroller.php";
                     <select id="pickupLocation" name="pickupLocation">
                         <option value=""> Select </option>
                         <?php foreach($Branches as $Branch) { ?>
-                        <option value="<?php echo $Branch["branch_id"]; ?>" <?php if($PickupLocation == $Branch["branch_id"]){ echo "selected";} ?>> <?php echo $Branch["name"]; ?>, <?php echo $Branch["city"]; ?> </option>
+                        <option value="<?php echo htmlspecialchars($Branch["branch_id"]); ?>" <?php if($PickupLocation == $Branch["branch_id"]){ echo "selected";} ?>> <?php echo htmlspecialchars($Branch["name"]); ?>, <?php echo htmlspecialchars($Branch["city"]); ?> </option>
                         <?php } ?>
                     </select>
                     <p id="PickupLocationError" class="error"><?php echo $PickupLocationError; ?></p>
@@ -44,29 +44,29 @@ include "../../Controller/dashboardcontroller.php";
                     <select id="dropLocation" name="dropLocation">
                         <option value=""> Select </option>
                         <?php foreach($Branches as $Branch) { ?>
-                        <option value="<?php echo $Branch["branch_id"]; ?>" <?php if($DropLocation == $Branch["branch_id"]){ echo "selected";} ?>> <?php echo $Branch["name"]; ?>, <?php echo $Branch["city"]; ?> </option>
+                        <option value="<?php echo $Branch["branch_id"]; ?>" <?php if($DropLocation == $Branch["branch_id"]){ echo "selected";} ?>> <?php echo htmlspecialchars($Branch["name"]); ?>, <?php echo htmlspecialchars($Branch["city"]); ?> </option>
                         <?php } ?>
                     </select>
                     <p id="DropLocationError" class="error"><?php echo $DropLocationError; ?></p>
                 </div>
                 <div class="field">
                     <label for="pickupDate"> Pickup Date </label>
-                    <input type="date" id="pickupDate" name="pickupDate" value="<?php echo $PickupDate; ?>">
+                    <input type="date" id="pickupDate" name="pickupDate" value="<?php echo htmlspecialchars($PickupDate); ?>">
                     <p id="PickupDateError" class="error"><?php echo $PickupDateError; ?></p>
                 </div>
                 <div class="field">
                     <label for="pickupTime"> Pickup Time </label>
-                    <input type="time" id="pickupTime" name="pickupTime" value="<?php echo $PickupTime; ?>">
+                    <input type="time" id="pickupTime" name="pickupTime" value="<?php echo htmlspecialchars($PickupTime); ?>">
                     <p id="PickupTimeError" class="error"><?php echo $PickupTimeError; ?></p>
                 </div>
                 <div class="field">
                     <label for="returnDate"> Return Date </label>
-                    <input type="date" id="returnDate" name="returnDate" value="<?php echo $ReturnDate; ?>">
+                    <input type="date" id="returnDate" name="returnDate" value="<?php echo htmlspecialchars($ReturnDate); ?>">
                     <p id="ReturnDateError" class="error"><?php echo $ReturnDateError; ?></p>
                 </div>
                 <div class="field">
                     <label for="returnTime"> Return Time </label>
-                    <input type="time" id="returnTime" name="returnTime" value="<?php echo $ReturnTime; ?>">
+                    <input type="time" id="returnTime" name="returnTime" value="<?php echo htmlspecialchars($ReturnTime); ?>">
                     <p id="ReturnTimeError" class="error"><?php echo $ReturnTimeError; ?></p>
                 </div>
                 <div class="searchbtn">
@@ -85,13 +85,13 @@ include "../../Controller/dashboardcontroller.php";
                 <div class="carrow">
                     <div class="carpic"> <img src="<?php echo getCarImage($Car["type"]); ?>"> </div>
                     <div class="carinfo">
-                        <h3 class="carname"> <?php echo $Car["name"]; ?> </h3>
+                        <h3 class="carname"> <?php echo htmlspecialchars($Car["name"]); ?> </h3>
                         <p class="carprice">  <b>$<?php echo $Car["price_per_day"]; ?></b> <span >/ day</span> </p>
                         <ul class="carspecs">
-                            <li class="cartype">🚗 <?php echo $Car["type"]; ?></li>
+                            <li class="cartype">🚗 <?php echo htmlspecialchars($Car["type"]); ?></li>
                             <li>💺 <?php echo $Car["seats"]; ?> seats</li>
                         </ul>
-                        <p class="carlocation"> 📍 <?php echo $Car["location"]; ?> <?php if($Car["status"] == "Maintenance") { ?><span > Maintenance </span><?php } ?> </p>
+                        <p class="carlocation"> 📍 <?php echo htmlspecialchars($Car["location"]); ?> <?php if($Car["status"] == "Maintenance") { ?><span > Maintenance </span><?php } ?> </p>
                         <?php if($Car["available"]) { ?>
                         <a class="btn" href="Pages/customerlogin.html">  Rent Now </a>
                         <?php } else { ?>
@@ -114,7 +114,7 @@ include "../../Controller/dashboardcontroller.php";
                     <div class="cardbody">
                         <h3> Admin </h3>
                         <div > Manages users, branches and all bookings. </div>
-                        <div class="cardlink"> <a class="btn" href="Pages/adminlogin.html"> Admin Login </a> </div>
+                        <div class="cardlink"> <a class="btn" href="../../../Admin/View/Pages/adminlogin.php"> Admin Login </a> </div>
                     </div>
                 </div>
 
@@ -122,7 +122,7 @@ include "../../Controller/dashboardcontroller.php";
                     <div class="cardbody">
                         <h3> Manager </h3>
                         <div> Manages the fleet, approves bookings and assigns drivers. </div>
-                        <div class="cardlink"> <a class="btn" href="Pages/managerlogin.html"> Manager Login </a> </div>
+                        <div class="cardlink"> <a class="btn" href="../../../Manager/View/Pages/managerlogin.php"> Manager Login </a> </div>
                     </div>
                 </div>
 
@@ -138,7 +138,7 @@ include "../../Controller/dashboardcontroller.php";
                     <div class="cardbody">
                         <h3> Customer </h3>
                         <div > Browses cars, books them and manages bookings. </div>
-                        <div class="cardlink"> <a class="btn" href="Pages/customerlogin.html"> Customer Login </a> </div>
+                        <div class="cardlink"> <a class="btn" href="../../../Customer/View/Pages/customerlogin.php"> Customer Login </a> </div>
                     </div>
                 </div>
 

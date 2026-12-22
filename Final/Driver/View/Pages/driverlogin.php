@@ -14,9 +14,9 @@ include "../../Controller/driverlogincontroller.php";
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../../../Dashboard/View/Pages/index.html"> Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.php"> Wayfare </a>
             <div class="menu">
-                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="driverregister.php"  >Register</a>
             </div>
         </div>
@@ -26,11 +26,11 @@ include "../../Controller/driverlogincontroller.php";
                 <h3> Driver Login </h3>
 
                 <h4>Username</h4>
-                <input type="text" id="DrvLoginUsername" name="DrvLoginUsername" placeholder="Enter Your Username" value="<?php echo $Username ?>" >
+                <input type="text" id="DrvLoginUsername" name="DrvLoginUsername" placeholder="Enter Your Username" value="<?php echo htmlspecialchars($Username) ?>" >
                 <p id="DrvLoginUsernameError" name="DrvLoginUsernameError" class="error" ><?php echo $UsernameError ?></p>
 
                 <h4>Password</h4>
-                <input type="password" id="DrvLoginPassword" name="DrvLoginPassword" placeholder="Enter Your Password" value="<?php echo $Password ?>">
+                <input type="password" id="DrvLoginPassword" name="DrvLoginPassword" placeholder="Enter Your Password">
                 <p id="DrvLoginPasswordError" name="DrvLoginPasswordError" class="error"><?php echo $PasswordError ?></p>
 
                 <input type="submit" class="btn" value="Login">

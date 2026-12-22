@@ -48,10 +48,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function collect_login()
 {
-    let validateEmail = validEmail("DrvLoginEmail", "DrvLoginEmailError", "Please Enter The Email");
+    let validateUser = validUserName("DrvLoginUsername", "DrvLoginUsernameError", "Please Enter The Username");
     let validatePass = validPassword("DrvLoginPassword", "DrvLoginPasswordError", "Please Enter The Password");
 
-    return validateEmail && validatePass;
+    return validateUser && validatePass;
 }
 
 function collect_profile()
@@ -60,10 +60,10 @@ function collect_profile()
     let validateEmail = validEmail("DriverEmail", "DriverEmailError", "Enter The Email");
     let validatePhone = validPhone("DriverPhone", "DriverPhoneError");
     let validateAge = validRange("DriverAge", "DriverAgeError", 21, 65, "Age");
-    let validategender = validateGender("gender", "DriverGenderError");
-    let validLicense = validateSelect("DriverLicense", "DriverLicenseError", "Please Select The License Type");
+    // let validategender = validateGender("gender", "DriverGenderError");
+    // let validLicense = validateSelect("DriverLicense", "DriverLicenseError", "Please Select The License Type");
 
-    return validName && validateEmail && validatePhone && validateAge && validategender && validLicense;
+    return validName && validateEmail && validatePhone && validateAge;
 }
 
 function collect_password()
@@ -76,12 +76,12 @@ function collect_password()
 
 function collect_leave()
 {
-    let validType = validateSelect("LeaveType", "LeaveTypeError", "Please Select The Leave Type");
+    // let validType = validateSelect("LeaveType", "LeaveTypeError", "Please Select The Leave Type");
     let validateDate = validDate("LeaveDate", "LeaveDateError");
-    let validateDuration = validateRadio("duration", "LeaveDurationError", "Please Select Full day or Half day");
+    //let validateDuration = validateRadio("duration", "LeaveDurationError", "Please Select Full day or Half day");
     let validateReason = validReason("LeaveReason", "LeaveReasonError");
 
-    return validType && validateDate && validateDuration && validateReason;
+    return validateDate && validateReason;
 }
 
 function collect_register()
@@ -90,16 +90,17 @@ function collect_register()
     let validateEmail = validEmail("DrvEmail", "DrvEmailError", "Enter Your Email");
     let validatePhone = validPhone("DrvPhone", "DrvPhoneError");
     let validateAge = validRange("DrvAge", "DrvAgeError", 21, 65, "Age");
-    let validategender = validateGender("drvGender", "DrvGenderError");
-    let validType = validateSelect("DrvLicenseType", "DrvLicenseTypeError", "Please Select The License Type");
+    //let validategender = validateGender("drvGender", "DrvGenderError");
+    //let validType = validateSelect("DrvLicenseType", "DrvLicenseTypeError", "Please Select The License Type");
     let validLicense = validateLicenseNo();
     let validateExperience = validRange("DrvExperience", "DrvExperienceError", 0, 40, "Years of experience");
-    let validCity = validateSelect("DrvCity", "DrvCityError", "Please Select A City");
+    //let validCity = validateSelect("DrvCity", "DrvCityError", "Please Select A City");
+    let validUser = validUserName("DrvUsername", "DrvUsernameError", "Enter A Username");
     let validatePass = validPassword("DrvPassword", "DrvPasswordError", "Enter The Password");
     let validateConfirm = validConfirm("DrvPassword", "DrvConfirm", "DrvConfirmError");
-    let validTerms = validateTick("DrvTerms", "DrvTermsError", "You must agree to the driver rules");
+    //let validTerms = validateTick("DrvTerms", "DrvTermsError", "You must agree to the driver rules");
 
-    return validName && validateEmail && validatePhone && validateAge && validategender && validType && validLicense && validateExperience && validCity && validatePass && validateConfirm && validTerms;
+    return validName && validateEmail && validatePhone && validateAge && validLicense && validateExperience && validUser && validatePass && validateConfirm;
 }
 
 
@@ -114,16 +115,16 @@ function validateName(inputId, errorId)
         Error.innerHTML = "Enter Your Name";
         return false;
     }
-    else if(Pname.length<3)
-    {
-        Error.innerHTML = "Name Must be at least 3 Char";
-        return false;
-    }
-    else if(!regexpression.test(Pname))
-    {
-        Error.innerHTML = "Name can have only letters and spaces";
-        return false;
-    }
+    // else if(Pname.length<3)
+    // {
+    //     Error.innerHTML = "Name Must be at least 3 Char";
+    //     return false;
+    // }
+    // else if(!regexpression.test(Pname))
+    // {
+    //     Error.innerHTML = "Name can have only letters and spaces";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
@@ -140,9 +141,24 @@ function validEmail(inputId, errorId, emptyText)
         Error.innerHTML = emptyText;
         return false;
     }
-    else if(!regexpression.test(Email))
+    // else if(!regexpression.test(Email))
+    // {
+    //     Error.innerHTML = "Please Enter The Right Email Format";
+    //     return false;
+    // }
+    else{
+        Error.innerHTML = "";
+        return true;
+    }
+}
+
+function validUserName(inputId, errorId, emptyText)
+{
+    let Username = document.getElementById(inputId).value.trim();
+    let Error = document.getElementById(errorId);
+    if(Username==="")
     {
-        Error.innerHTML = "Please Enter The Right Email Format";
+        Error.innerHTML = emptyText;
         return false;
     }
     else{
@@ -161,11 +177,11 @@ function validPhone(inputId, errorId)
         Error.innerHTML = "Enter Your Phone Number";
         return false;
     }
-    else if(!regexpression.test(Phone))
-    {
-        Error.innerHTML = "Phone must be 11 digits and start with 01";
-        return false;
-    }
+    // else if(!regexpression.test(Phone))
+    // {
+    //     Error.innerHTML = "Phone must be 11 digits and start with 01";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
@@ -181,11 +197,11 @@ function validRange(inputId, errorId, min, max, label)
         Error.innerHTML = "Enter The " + label;
         return false;
     }
-    else if(Number(Value) < min || Number(Value) > max)
-    {
-        Error.innerHTML = label + " must be between " + min + " and " + max;
-        return false;
-    }
+    // else if(Number(Value) < min || Number(Value) > max)
+    // {
+    //     Error.innerHTML = label + " must be between " + min + " and " + max;
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
@@ -201,21 +217,21 @@ function validPassword(inputId, errorId, emptyText)
         Error.innerHTML = emptyText;
         return false;
     }
-    else if(Pass.length<6)
-    {
-        Error.innerHTML = "Password Must be at least 6 Char";
-        return false;
-    }
-    else if(!/[A-Za-z]/.test(Pass))
-    {
-        Error.innerHTML = "Password Must have at least one letter";
-        return false;
-    }
-    else if(!/[0-9]/.test(Pass))
-    {
-        Error.innerHTML = "Password Must have at least one number";
-        return false;
-    }
+    // else if(Pass.length<6)
+    // {
+    //     Error.innerHTML = "Password Must be at least 6 Char";
+    //     return false;
+    // }
+    // else if(!/[A-Za-z]/.test(Pass))
+    // {
+    //     Error.innerHTML = "Password Must have at least one letter";
+    //     return false;
+    // }
+    // else if(!/[0-9]/.test(Pass))
+    // {
+    //     Error.innerHTML = "Password Must have at least one number";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
@@ -232,76 +248,76 @@ function validConfirm(passId, confirmId, errorId)
         Error.innerHTML = "Type The Password Again";
         return false;
     }
-    else if(Confirm != Pass)
-    {
-        Error.innerHTML = "Passwords do not match";
-        return false;
-    }
+    // else if(Confirm != Pass)
+    // {
+    //     Error.innerHTML = "Passwords do not match";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
     }
 }
 
-function validateSelect(selectId, errorId, text)
-{
-    let Selected = document.getElementById(selectId).value;
-    let Error = document.getElementById(errorId);
-    if(Selected==="")
-    {
-        Error.innerHTML = text;
-        return false;
-    }
-    else{
-        Error.innerHTML = "";
-        return true;
-    }
-}
+// function validateSelect(selectId, errorId, text)
+// {
+//     let Selected = document.getElementById(selectId).value;
+//     let Error = document.getElementById(errorId);
+//     if(Selected==="")
+//     {
+//         Error.innerHTML = text;
+//         return false;
+//     }
+//     else{
+//         Error.innerHTML = "";
+//         return true;
+//     }
+// }
 
-function validateRadio(radioName, errorId, text)
-{
-    let radios = document.querySelectorAll('input[name="' + radioName + '"]');
-    let Error = document.getElementById(errorId);
-    let selectRadio = "";
+// function validateRadio(radioName, errorId, text)
+// {
+//     let radios = document.querySelectorAll('input[name="' + radioName + '"]');
+//     let Error = document.getElementById(errorId);
+//     let selectRadio = "";
 
-    for(let i=0; i<radios.length; i++)
-    {
-        if(radios[i].checked)
-        {
-            selectRadio = radios[i].value;
-            break;
-        }
-    }
-    if(selectRadio==="")
-    {
-        Error.innerHTML = text;
-        return false;
-    }
-    else{
-        Error.innerHTML = "";
-        return true;
-    }
-}
+//     for(let i=0; i<radios.length; i++)
+//     {
+//         if(radios[i].checked)
+//         {
+//             selectRadio = radios[i].value;
+//             break;
+//         }
+//     }
+//     if(selectRadio==="")
+//     {
+//         Error.innerHTML = text;
+//         return false;
+//     }
+//     else{
+//         Error.innerHTML = "";
+//         return true;
+//     }
+// }
 
-function validateGender(radioName, errorId)
-{
-    return validateRadio(radioName, errorId, "Please Select The Gender");
-}
+// function validateGender(radioName, errorId)
+// {
+//     return validateRadio(radioName, errorId, "Please Select The Gender");
+// }
 
-function validateTick(boxId, errorId, text)
-{
-    let Ticked = document.getElementById(boxId).checked;
-    let Error = document.getElementById(errorId);
-    if(!Ticked)
-    {
-        Error.innerHTML = text;
-        return false;
-    }
-    else{
-        Error.innerHTML = "";
-        return true;
-    }
-}
+// function validateTick(boxId, errorId, text)
+// {
+//     let Ticked = document.getElementById(boxId).checked;
+//     let Error = document.getElementById(errorId);
+//     if(!Ticked)
+//     {
+//         Error.innerHTML = text;
+//         return false;
+//     }
+//     else{
+//         Error.innerHTML = "";
+//         return true;
+//     }
+// }
 
 function validDate(inputId, errorId)
 {
@@ -327,11 +343,11 @@ function validReason(inputId, errorId)
         Error.innerHTML = "Please Enter The Reason";
         return false;
     }
-    else if(Reason.length<5)
-    {
-        Error.innerHTML = "Reason Must be at least 5 Char";
-        return false;
-    }
+    // else if(Reason.length<5)
+    // {
+    //     Error.innerHTML = "Reason Must be at least 5 Char";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;
@@ -348,11 +364,11 @@ function validateLicenseNo()
         Error.innerHTML = "Enter The License Number";
         return false;
     }
-    else if(!regexpression.test(License))
-    {
-        Error.innerHTML = "Use capital letters and numbers only, 8 to 15 characters";
-        return false;
-    }
+    // else if(!regexpression.test(License))
+    // {
+    //     Error.innerHTML = "Use capital letters and numbers only, 8 to 15 characters";
+    //     return false;
+    // }
     else{
         Error.innerHTML = "";
         return true;

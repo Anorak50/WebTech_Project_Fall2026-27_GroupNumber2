@@ -3,7 +3,7 @@
 require_once __DIR__ . "/../Model/db.php";
 session_start();
 
-if(!isset($_SESSION["logged_in"]))
+if(!isset($_SESSION["logged_in"]) || ($_SESSION["role"] ?? "") != "driver")
 {
     header("Location: driverlogin.php");
     exit();

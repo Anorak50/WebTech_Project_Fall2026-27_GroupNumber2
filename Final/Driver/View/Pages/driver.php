@@ -16,13 +16,13 @@ include "../../Controller/drivercontroller.php";
         <div class="topbar">
             <a class="logo" href="../../../Dashboard/View/Pages/index.php">  Wayfare </a>
             <div class="menu">
-                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="driver.php"> My Trips </a>
                 <a href="leaves.php"> Leave and profile </a>
                 
-                <span class="muted"> <?php echo $Name; ?> </span>
+                <span class="muted"> <?php echo htmlspecialchars($Name); ?> </span>
             </div>
-            <a class="btn-grey" href="driverlogin.php?logout=1"> Logout </a>
+            <a class="btn-grey" href="driver.php?logout=1"> Logout </a>
         </div>
 
         <div class="container">
@@ -62,8 +62,8 @@ include "../../Controller/drivercontroller.php";
                                 </tr>
                                 <?php foreach($Trips as $Trip) { ?>
                                 <tr>
-                                    <td> <?php echo $Trip["car_name"]; ?> </td>
-                                    <td> <?php echo $Trip["customer_name"]; ?> </td>
+                                    <td> <?php echo htmlspecialchars($Trip["car_name"]); ?> </td>
+                                    <td> <?php echo htmlspecialchars($Trip["customer_name"]); ?> </td>
                                     <td> <?php echo $Trip["start_date"]; ?> to <?php echo $Trip["end_date"]; ?> </td>
                                     <td> $<?php echo $Trip["total_amount"]; ?> </td>
                                     <td> <span class="req<?php echo $Trip["status"]; ?>"> <?php echo $Trip["status"]; ?></span> </td>

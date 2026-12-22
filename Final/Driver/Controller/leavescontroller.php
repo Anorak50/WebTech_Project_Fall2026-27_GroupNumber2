@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../Model/db.php";
 session_start();
 
-if(!isset($_SESSION["logged_in"]))
+if(!isset($_SESSION["logged_in"]) || ($_SESSION["role"] ?? "") != "driver")
 {
     header("Location: driverlogin.php");
     exit();
@@ -10,11 +10,11 @@ if(!isset($_SESSION["logged_in"]))
 
 function validateName($Name)
 {
-    if($Name == "")
-    {
-        return "Please Enter your name";
-    }
-    if(!preg_match("/^01[3-9]\d{8}$/", $Name))
+    // if($Name == "")
+    // {
+    //     return "Please Enter your name";
+    // }
+    if(!preg_match("/^[a-zA-Z][a-zA-Z .'-]{2,49}$/", $Name))
     {
         return "Name must start with a letter and be 3-50 characters";
     }
@@ -23,11 +23,11 @@ function validateName($Name)
 
 function validatePhone($Phone)
 {
-    if($Phone == "")
-    {
-        return "Please enter your phone";
-    }
-    if(!preg_match("/^(?:\+?88)?01[3-9]\d{8}$/", $Phone))
+    // if($Phone == "")
+    // {
+    //     return "Please enter your phone";
+    // }
+    if(!preg_match("/^01[3-9]\d{8}$/", $Phone))
     {
         return "Enter a valid Bangladeshi number (e.g. 01712345678)";
     }
@@ -36,10 +36,10 @@ function validatePhone($Phone)
 
 function validateEmail($Email)
 {
-    if($Email == "")
-    {
-        return "Please enter your email";
-    }
+    // if($Email == "")
+    // {
+    //     return "Please enter your email";
+    // }
     if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
     {
         return "Email format is not valid";
@@ -49,10 +49,10 @@ function validateEmail($Email)
 
 function validateAge($Age)
 {
-    if($Age == "")
-    {
-        return "Please enter your age";
-    }
+    // if($Age == "")
+    // {
+    //     return "Please enter your age";
+    // }
     if(!filter_var($Age, FILTER_VALIDATE_INT))
     {
         return "Age must be a number";
@@ -84,10 +84,10 @@ function validateLicenseType($LicenseType)
 
 function validatePass($Pass)
 {
-    if($Pass == "")
-    {
-        return "Please enter your password";
-    }
+    // if($Pass == "")
+    // {
+    //     return "Please enter your password";
+    // }
     if(strlen($Pass) < 8)
     {
         return "Password must be at least 8 characters";
@@ -101,10 +101,10 @@ function validatePass($Pass)
 
 function validateConfirmPass($Pass, $ConfirmPass)
 {
-    if($ConfirmPass == "")
-    {
-        return "Please confirm your password";
-    }
+    // if($ConfirmPass == "")
+    // {
+    //     return "Please confirm your password";
+    // }
     if($Pass !== $ConfirmPass)
     {
         return "Passwords do not match";
@@ -123,10 +123,10 @@ function validateLeaveType($LeaveType)
 
 function validateLeaveDate($LeaveDate)
 {
-    if($LeaveDate == "")
-    {
-        return "Please select a leave date";
-    }
+    // if($LeaveDate == "")
+    // {
+    //     return "Please select a leave date";
+    // }
 
     if(strtotime($LeaveDate) < strtotime(date('Y-m-d')))
     {
@@ -147,9 +147,13 @@ function validateDuration($Duration)
 
 function validateReason($Reason)
 {
-    if($Reason=="")
+    // if($Reason=="")
+    // {
+    //     return "Please write your reason for leave";
+    // }
+    if(strlen($Reason) < 5)
     {
-        return "Please write your reason for leave";
+        return "Reason must be at least 5 characters";
     }
     return "";
 }
@@ -178,7 +182,7 @@ if(isset($_POST["checkEmail"]))
     }
         echo $EmailError =="" ? "<span class= 'success'> Email Available  </span>" :$EmailError;
         exit();
-    }
+}
 
 $Profile = $db->getProfile($UserId);
 $Name = $Profile["name"];

@@ -4,11 +4,11 @@ require_once __DIR__ . "/../Model/db.php";
 session_start();
 function validateUserName($Username)
 {
-    if($Username=="")
-    {
-        return "Please enter you username";
-    }
-    else if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/",$Username))
+    // if($Username=="")
+    // {
+    //     return "Please enter you username";
+    // }
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/",$Username))
     {
         return "Username format is not valid";
     }
@@ -17,10 +17,10 @@ function validateUserName($Username)
 
 function validatePassword($Password)
 {
-    if($Password == "")
-    {
-        return "Password Is Required";
-    }
+    // if($Password == "")
+    // {
+    //     return "Password Is Required";
+    // }
     if(strlen($Password) < 8)
     {
         return "Password Must be at least 8 characters";
@@ -74,6 +74,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     $_SESSION["user_id"]= $User["user_id"];
                     $_SESSION["username"] = $User["username"];
                     $_SESSION["name"] = $User["name"];
+                    $_SESSION["role"] = "driver";
                     $Message = "Loged In Succcess";
 
                     if($Remember)

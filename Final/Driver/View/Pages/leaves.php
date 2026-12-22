@@ -7,7 +7,7 @@ include "../../Controller/leavescontroller.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/leaves.css">
-        <!-- <script src="../JS/driver.js" defer></script> -->
+        <script src="../JS/driver.js" defer></script>
         <title> Driver - Leave and Profile </title>
     </head>
     <body>
@@ -18,9 +18,9 @@ include "../../Controller/leavescontroller.php";
                 <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="driver.php"> My trips </a>
                 <a class="active" href="leaves.php"> Leave and profile </a>
-                <span class="muted"> <?php echo $DriverName; ?>  </span>
+                <span class="muted"> <?php echo htmlspecialchars($DriverName); ?>  </span>
             </div>
-            <a class="btn-grey" href="driverlogin.php"> Logout </a>
+            <a class="btn-grey" href="driver.php?logout=1"> Logout </a>
         </div>
 
         <div class="container">
@@ -30,9 +30,9 @@ include "../../Controller/leavescontroller.php";
                 <div class="panel">
                     <h3> My profile </h3>
                     <p>
-                        <b>Name:</b> <?php echo $Profile["name"]; ?> <br>
-                        <b>Email:</b> <?php echo $Profile["email"]; ?> <br>
-                        <b>Phone:</b> <?php echo $Profile["phone"]; ?> <br>
+                        <b>Name:</b> <?php echo htmlspecialchars($Profile["name"]); ?> <br>
+                        <b>Email:</b> <?php echo htmlspecialchars($Profile["email"]); ?> <br>
+                        <b>Phone:</b> <?php echo htmlspecialchars($Profile["phone"]); ?> <br>
                         <b>Age:</b> <?php echo $Profile["age"]; ?> <br>
                         <b>Gender:</b> <?php echo $Profile["gender"]; ?> <br>
                         <b>License type:</b> <?php echo $Profile["license_type"]; ?>
@@ -113,7 +113,7 @@ include "../../Controller/leavescontroller.php";
                                 <td> <?php echo $Leave["leave_date"]; ?> </td>
                                 <td> <?php echo $Leave["leave_type"]; ?> </td>
                                 <td> <?php echo $Leave["duration"]; ?> </td>
-                                <td> <?php echo $Leave["reason"]; ?> </td>
+                                <td> <?php echo htmlspecialchars($Leave["reason"]); ?> </td>
                                 <td> <span class="req<?php echo $Leave["status"]; ?>"> <?php echo $Leave["status"]; ?> </span> </td>
                             </tr>
                             <?php } ?>
@@ -152,17 +152,15 @@ include "../../Controller/leavescontroller.php";
                     <p id="LeaveDurationError" class="error"><?php echo $DurationError; ?></p>
 
                     <h4>Reason</h4>
-                    <textarea id="LeaveReason" name="LeaveReason" placeholder="Write the reason"><?php echo $Reason ?></textarea>
+                    <textarea id="LeaveReason" name="LeaveReason" placeholder="Write the reason"><?php echo htmlspecialchars($Reason); ?></textarea>
                     <p id="LeaveReasonError" class="error"><?php echo htmlspecialchars($ReasonError); ?></p>
 
                     <input type="submit" class="btn" name="leaveSubmit" value="Add request">
                     <input type="reset" class="btn-grey" name="leaveReset" value="Reset">
                     <p class="success"><?php echo $Message3; ?></p>
                 </form>
-
-                
-            
         </div>
+        <script src="../JS/checkEmail.js"> </script>
 
     </body>
 </html>     

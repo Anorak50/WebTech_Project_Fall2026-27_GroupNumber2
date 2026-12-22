@@ -9,15 +9,15 @@ include "../../Controller/driverregistercontroller.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/driverregister.css">
-        <!-- <script src="../JS/driver.js" defer></script> -->
+        <script src="../JS/driver.js" defer></script>
         <title> Driver - Register Driver </title>
     </head>
     <body>
 
         <div class="topbar">
-            <a class="logo" href="../../../Dashboard/View/Pages/index.html">  Wayfare </a>
+            <a class="logo" href="../../../Dashboard/View/Pages/index.php">  Wayfare </a>
             <div class="menu">
-                <a href="../../../Dashboard/View/Pages/index.html"> Home </a>
+                <a href="../../../Dashboard/View/Pages/index.php"> Home </a>
                 <a href="driverlogin.php">Login</a>
             </div>
         </div>
@@ -61,7 +61,7 @@ include "../../Controller/driverregistercontroller.php";
                     <p id="DrvLicenseTypeError" name="DrvLicenseTypeError" class="error"><?php echo $LicenseTypeError; ?></p>
 
                     <h4>License Number</h4>
-                    <input type="text" id="DrvLicenseNo" name="DrvLicenseNo" placeholder="Capital letters and numbers, 8 to 15 characters " value="<?php echo htmlspecialchars($LicenseNumber;) ?>">
+                    <input type="text" id="DrvLicenseNo" name="DrvLicenseNo" placeholder="Capital letters and numbers, 8 to 15 characters " value="<?php echo htmlspecialchars($LicenseNumber); ?>">
                     <p id="DrvLicenseNoError" name="DrvLicenseNoError" class="error"><?php echo $LicenseNumberError; ?></p>
 
                     <h4>Experience</h4>
@@ -101,6 +101,7 @@ include "../../Controller/driverregistercontroller.php";
                 
             
         </div>
+        <script src="../JS/checkUser.js"> </script>
 
     </body>
 </html>

@@ -3,10 +3,10 @@ require_once __DIR__ . "/../Model/db.php";
 
 function validateName($Name)
 {
-    if($Name == "")
-        {
-            return "Please Enter your name";
-        }
+    // if($Name == "")
+    //     {
+    //         return "Please Enter your name";
+    //     }
     if(!preg_match("/^[a-zA-Z][a-zA-Z .'-]{2,49}$/", $Name))
         {
             return "Name must start with a letter and be 3-50 characters";
@@ -16,23 +16,23 @@ function validateName($Name)
 
 function validatePhone($Phone)
 {
-    if($Phone == "")
+    // if($Phone == "")
+    //     {
+    //         return "Please enter your phone";
+    //     }
+    if(!preg_match("/^01[3-9]\d{8}$/", $Phone))
         {
-            return "Please enter your phone";
-        }
-    if(!preg_match("/^(?:\+?88)?01[3-9]\d{8}$/", $Phone))
-        {
-            return "Enter a valid Bangladeshi number (e.g. 01712345678)";
+            return "Please enter a valid Bangladeshi number (e.g. 01712345678)";
         }
     return "";
 }
 
 function validateEmail($Email)
 {
-    if($Email == "")
-        {
-            return "Please enter your email";
-        }
+    // if($Email == "")
+    //     {
+    //         return "Please enter your email";
+    //     }
     if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
         {
             return "Email format is not valid";
@@ -42,10 +42,10 @@ function validateEmail($Email)
 
 function validateAge($Age)
 {
-    if($Age == "")
-        {
-            return "Please enter your age";
-        }
+    // if($Age == "")
+    //     {
+    //         return "Please enter your age";
+    //     }
     if(!is_numeric($Age))
         {
             return "Age must be a number";
@@ -77,10 +77,10 @@ function validateLicenseType($LicenseType)
 
 function validateLicenseNumber($LicenseNumber)
 {
-    if($LicenseNumber == "")
-        {
-            return "Please enter your license number";
-        }
+    // if($LicenseNumber == "")
+    //     {
+    //         return "Please enter your license number";
+    //     }
     if(!preg_match("/^[A-Z0-9]{8,15}$/", $LicenseNumber))
         {
             return "License number must be 8-15 capital letters and numbers";
@@ -90,10 +90,10 @@ function validateLicenseNumber($LicenseNumber)
 
 function validateExperience($Experience)
 {
-    if($Experience == "")
-        {
-            return "Please enter your experience";
-        }
+    // if($Experience == "")
+    //     {
+    //         return "Please enter your experience";
+    //     }
     if(!is_numeric($Experience))
         {
             return "Experience must be a number";
@@ -116,10 +116,10 @@ function validatePreferredCity($PreferredCity)
 
 function validateUserName($Username)
 {
-    if($Username == "")
-        {
-            return "Please enter your username";
-        }
+    // if($Username == "")
+    //     {
+    //         return "Please enter your username";
+    //     }
     if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $Username))
         {
             return "Username must be 4-20 characters (letters, numbers, underscore)";
@@ -129,10 +129,10 @@ function validateUserName($Username)
 
 function validatePass($Pass)
 {
-    if($Pass == "")
-        {
-            return "Please enter your password";
-        }
+    // if($Pass == "")
+    //     {
+    //         return "Please enter your password";
+    //     }
     if(strlen($Pass) < 8)
         {
             return "Password must be at least 8 characters";
@@ -146,10 +146,10 @@ function validatePass($Pass)
 
 function validateConfirmPass($Pass, $ConfirmPass)
 {
-    if($ConfirmPass == "")
-        {
-            return "Please confirm your password";
-        }
+    // if($ConfirmPass == "")
+    //     {
+    //         return "Please confirm your password";
+    //     }
     if($Pass !== $ConfirmPass)
         {
             return "Passwords do not match";
@@ -186,7 +186,7 @@ if(isset($_POST["checkUser"]))
     }
         echo $UsernameError =="" ? "<span class= 'success'> User Name Available  </span>" :$UsernameError;
         exit();
-    }
+}
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {

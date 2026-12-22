@@ -17,17 +17,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function collect_data()
 {
-    let validPickupLocation = validatePickupLocation();
-    let validDropLocation = validateDropLocation();
+    //let validPickupLocation = validatePickupLocation();
+    //let validDropLocation = validateDropLocation();
     let validPickupDate = validatePickupDate();
     let validPickupTime = validatePickupTime();
     let validReturnDate = validateReturnDate();
     let validReturnTime = validateReturnTime();
-    let validOrder = validateReturnOrder();
+    //let validOrder = validateReturnOrder();
 
     let msg = document.getElementById("carMsg");
-    if (validPickupLocation && validDropLocation && validPickupDate && validPickupTime &&
-        validReturnDate && validReturnTime && validOrder)
+    if (validPickupDate && validPickupTime && validReturnDate && validReturnTime)
     {
         msg.innerHTML = "Search form is correct";
         msg.style.color = "green";
@@ -41,37 +40,37 @@ function collect_data()
     }
 }
 
-function validatePickupLocation()
-{
-    let location = document.getElementById("pickupLocation").value;
-    let Error = document.getElementById("PickupLocationError");
-    if (location == "")
-    {
-        Error.innerHTML = "Please Select The Pickup Location";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "Pickup Location: " + location;
-        return true;
-    }
-}
+// function validatePickupLocation()
+// {
+//     let location = document.getElementById("pickupLocation").value;
+//     let Error = document.getElementById("PickupLocationError");
+//     if (location == "")
+//     {
+//         Error.innerHTML = "Please Select The Pickup Location";
+//         return false;
+//     }
+//     else
+//     {
+//         Error.innerHTML = "Pickup Location: " + location;
+//         return true;
+//     }
+// }
 
-function validateDropLocation()
-{
-    let location = document.getElementById("dropLocation").value;
-    let Error = document.getElementById("DropLocationError");
-    if (location == "")
-    {
-        Error.innerHTML = "Please Select The Drop Location";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "Drop Location: " + location;
-        return true;
-    }
-}
+// function validateDropLocation()
+// {
+//     let location = document.getElementById("dropLocation").value;
+//     let Error = document.getElementById("DropLocationError");
+//     if (location == "")
+//     {
+//         Error.innerHTML = "Please Select The Drop Location";
+//         return false;
+//     }
+//     else
+//     {
+//         Error.innerHTML = "Drop Location: " + location;
+//         return true;
+//     }
+// }
 
 function validatePickupDate()
 {
@@ -115,11 +114,11 @@ function validateReturnDate()
         Error.innerHTML = "Please Select The Return Date";
         return false;
     }
-    else if (pickupDate != "" && date < pickupDate)
-    {
-        Error.innerHTML = "Return date cannot be before the pickup date";
-        return false;
-    }
+    // else if (pickupDate != "" && date < pickupDate)
+    // {
+    //     Error.innerHTML = "Return date cannot be before the pickup date";
+    //     return false;
+    // }
     else
     {
         Error.innerHTML = "Return Date: " + date;
@@ -144,25 +143,25 @@ function validateReturnTime()
 }
 
 // same date -> the return time must be later than the pickup time
-function validateReturnOrder()
-{
-    let pickupDate = document.getElementById("pickupDate").value;
-    let pickupTime = document.getElementById("pickupTime").value;
-    let returnDate = document.getElementById("returnDate").value;
-    let returnTime = document.getElementById("returnTime").value;
-    let Error = document.getElementById("ReturnTimeError");
+// function validateReturnOrder()
+// {
+//     let pickupDate = document.getElementById("pickupDate").value;
+//     let pickupTime = document.getElementById("pickupTime").value;
+//     let returnDate = document.getElementById("returnDate").value;
+//     let returnTime = document.getElementById("returnTime").value;
+//     let Error = document.getElementById("ReturnTimeError");
 
-    if (pickupDate == "" || pickupTime == "" || returnDate == "" || returnTime == "")
-    {
-        return false;
-    }
-    else if (returnDate == pickupDate && returnTime <= pickupTime)
-    {
-        Error.innerHTML = "Return time must be after the pickup time";
-        return false;
-    }
-    else
-    {
-        return true;
-    }
-}
+//     if (pickupDate == "" || pickupTime == "" || returnDate == "" || returnTime == "")
+//     {
+//         return false;
+//     }
+//     else if (returnDate == pickupDate && returnTime <= pickupTime)
+//     {
+//         Error.innerHTML = "Return time must be after the pickup time";
+//         return false;
+//     }
+//     else
+//     {
+//         return true;
+//     }
+// }
