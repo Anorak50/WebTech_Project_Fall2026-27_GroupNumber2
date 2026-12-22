@@ -7,6 +7,7 @@ require_once __DIR__ . "/../../Controller/managerloginController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerlogin.css">
+        <script src="../JS/managervalidation.js" defer></script>
         <title> Manager - Login </title>
     </head>
     <body>
@@ -26,7 +27,7 @@ require_once __DIR__ . "/../../Controller/managerloginController.php";
                     <p class="muted center"> Welcome back. Sign in to your manager portal. </p>
 
                     <label for="MgrLoginEmail"> Email
-                        <input type="email" id="MgrLoginEmail" name="MgrLoginEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($mgrLoginEmail); ?>">
+                        <input type="text" id="MgrLoginEmail" name="MgrLoginEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($mgrLoginEmail); ?>">
                     </label>
                     <p id="MgrLoginEmailError" class="error"><?php echo htmlspecialchars($mgrLoginEmailError); ?></p>
 

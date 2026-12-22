@@ -7,6 +7,7 @@ require_once __DIR__ . "/../../Controller/managermaintenanceController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managermaintenance.css">
+        <script src="../JS/managervalidation.js" defer></script>
         <title> Manager - Maintenance </title>
     </head>
     <body>
@@ -73,7 +74,7 @@ require_once __DIR__ . "/../../Controller/managermaintenanceController.php";
                                 <tr>
                                     <td><label for="MaintenanceDate"> Date: </label></td>
                                     <td>
-                                        <input type="date" id="MaintenanceDate" name="MaintenanceDate" value="<?php echo htmlspecialchars($maintenanceDate); ?>">
+                                        <input type="text" id="MaintenanceDate" name="MaintenanceDate" placeholder="YYYY-MM-DD" value="<?php echo htmlspecialchars($maintenanceDate); ?>">
                                         <p id="MaintenanceDateError" class="error"><?php echo htmlspecialchars($maintenanceDateError); ?></p>
                                     </td>
                                 </tr>

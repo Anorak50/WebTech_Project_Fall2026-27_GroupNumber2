@@ -57,7 +57,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
     $mgrPhone = trim($_POST["MgrPhone"] ?? "");
     $mgrAge = trim($_POST["MgrAge"] ?? "");
     $mgrExperience = trim($_POST["MgrExperience"] ?? "");
-    $mgrGender = trim($_POST["mgrGender"] ?? "");
+    $mgrGender = trim($_POST["MgrGender"] ?? "");
     $mgrBranch = trim($_POST["MgrBranch"] ?? "");
     $password = $_POST["MgrPassword"] ?? "";
     $confirm = $_POST["MgrConfirm"] ?? "";

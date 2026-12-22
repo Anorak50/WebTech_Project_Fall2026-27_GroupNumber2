@@ -7,6 +7,7 @@ require_once __DIR__ . "/../../Controller/managerprofileController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerprofile.css">
+        <script src="../JS/managervalidation.js" defer></script>
         <title> Manager - My Profile </title>
     </head>
     <body>
@@ -59,7 +60,7 @@ require_once __DIR__ . "/../../Controller/managerprofileController.php";
                                 <tr>
                                     <td><label for="ProfileEmail"> Email: </label></td>
                                     <td>
-                                        <input type="email" id="ProfileEmail" name="ProfileEmail" placeholder="Enter your email" value="<?php echo htmlspecialchars($profileEmail); ?>">
+                                        <input type="text" id="ProfileEmail" name="ProfileEmail" placeholder="Enter your email" value="<?php echo htmlspecialchars($profileEmail); ?>">
                                         <p id="ProfileEmailError" class="error"><?php echo htmlspecialchars($profileEmailError); ?></p>
                                     </td>
                                 </tr>
@@ -73,14 +74,14 @@ require_once __DIR__ . "/../../Controller/managerprofileController.php";
                                 <tr>
                                     <td><label for="ProfileAge"> Age: </label></td>
                                     <td>
-                                        <input type="number" id="ProfileAge" name="ProfileAge" placeholder="22 to 65" value="<?php echo htmlspecialchars($profileAge); ?>">
+                                        <input type="text" id="ProfileAge" name="ProfileAge" placeholder="22 to 65" value="<?php echo htmlspecialchars($profileAge); ?>">
                                         <p id="ProfileAgeError" class="error"><?php echo htmlspecialchars($profileAgeError); ?></p>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><label for="ProfileExperience"> Experience (Years): </label></td>
                                     <td>
-                                        <input type="number" id="ProfileExperience" name="ProfileExperience" placeholder="0 to 43" value="<?php echo htmlspecialchars($profileExperience); ?>">
+                                        <input type="text" id="ProfileExperience" name="ProfileExperience" placeholder="0 to 43" value="<?php echo htmlspecialchars($profileExperience); ?>">
                                         <p id="ProfileExperienceError" class="error"><?php echo htmlspecialchars($profileExperienceError); ?></p>
                                     </td>
                                 </tr>

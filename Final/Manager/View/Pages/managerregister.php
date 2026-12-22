@@ -8,6 +8,7 @@ require_once __DIR__ . "/../../Controller/managerregisterController.php";
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerregister.css">
         <script src="../JS/manager_ajax.js" defer></script>
+        <script src="../JS/managervalidation.js" defer></script>
         <title> Manager - Register </title>
     </head>
     <body>
@@ -32,7 +33,7 @@ require_once __DIR__ . "/../../Controller/managerregisterController.php";
                     <p id="MgrNameError" class="error"><?php echo htmlspecialchars($mgrNameError); ?></p>
 
                     <label for="MgrEmail"> Email
-                        <input type="email" id="MgrEmail" name="MgrEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($mgrEmail); ?>" onblur="checkManagerEmail()" oninput="checkManagerEmail()">
+                        <input type="text" id="MgrEmail" name="MgrEmail" placeholder="Enter Your Email" value="<?php echo htmlspecialchars($mgrEmail); ?>" onblur="checkManagerEmail()" oninput="checkManagerEmail()">
                     </label>
                     <p id="emailAjaxStatus" class="muted"></p>
                     <p id="MgrEmailError" class="error"><?php echo htmlspecialchars($mgrEmailError); ?></p>
@@ -45,13 +46,13 @@ require_once __DIR__ . "/../../Controller/managerregisterController.php";
                     <div class="formrow">
                         <div class="field">
                             <label for="MgrAge"> Age
-                                <input type="number" id="MgrAge" name="MgrAge" placeholder="22 to 65" value="<?php echo htmlspecialchars($mgrAge); ?>">
+                                <input type="text" id="MgrAge" name="MgrAge" placeholder="22 to 65" value="<?php echo htmlspecialchars($mgrAge); ?>">
                             </label>
                             <p id="MgrAgeError" class="error"><?php echo htmlspecialchars($mgrAgeError); ?></p>
                         </div>
                         <div class="field">
                             <label for="MgrExperience"> Years of experience
-                                <input type="number" id="MgrExperience" name="MgrExperience" placeholder="0 to 43" value="<?php echo htmlspecialchars($mgrExperience); ?>">
+                                <input type="text" id="MgrExperience" name="MgrExperience" placeholder="0 to 43" value="<?php echo htmlspecialchars($mgrExperience); ?>">
                             </label>
                             <p id="MgrExperienceError" class="error"><?php echo htmlspecialchars($mgrExperienceError); ?></p>
                         </div>

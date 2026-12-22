@@ -8,6 +8,7 @@ require_once __DIR__ . "/../../Controller/managerController.php";
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/manager.css">
         <script src="../JS/manager_ajax.js" defer></script>
+        <script src="../JS/managervalidation.js" defer></script>
         <title> Manager - Fleet </title>
     </head>
     <body>
@@ -80,14 +81,14 @@ require_once __DIR__ . "/../../Controller/managerController.php";
                                 <tr>
                                     <td><label for="CarSeats"> Seats: </label></td>
                                     <td>
-                                        <input type="number" id="CarSeats" name="CarSeats" placeholder="1 to 60" value="<?php echo htmlspecialchars($carSeats); ?>">
+                                        <input type="text" id="CarSeats" name="CarSeats" placeholder="1 to 60" value="<?php echo htmlspecialchars($carSeats); ?>">
                                         <p id="CarSeatsError" class="error"><?php echo htmlspecialchars($carSeatsError); ?></p>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><label for="CarPrice"> Price Per Day ($): </label></td>
                                     <td>
-                                        <input type="number" id="CarPrice" name="CarPrice" step="0.01" placeholder="10.00 to 50000.00" value="<?php echo htmlspecialchars($carPrice); ?>">
+                                        <input type="text" id="CarPrice" name="CarPrice" placeholder="10.00 to 50000.00" value="<?php echo htmlspecialchars($carPrice); ?>">
                                         <p id="CarPriceError" class="error"><?php echo htmlspecialchars($carPriceError); ?></p>
                                     </td>
                                 </tr>
