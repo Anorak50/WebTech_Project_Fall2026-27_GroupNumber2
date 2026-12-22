@@ -7,8 +7,8 @@ require_once __DIR__ . "/../../Controller/managerController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/manager.css">
-        <script src="../JS/manager_ajax.js" defer></script>
-        <script src="../JS/managervalidation.js" defer></script>
+        <script src="../JS/managercommon.js" defer></script>
+        <script src="../JS/manager.js" defer></script>
         <title> Manager - Fleet </title>
     </head>
     <body>
@@ -52,7 +52,7 @@ require_once __DIR__ . "/../../Controller/managerController.php";
 
                 <div class="panel">
                     <h2 id="carFormTitle"><?php echo htmlspecialchars($formTitle); ?></h2>
-                    <form id="carForm" method="post" action="" onreset="resetCarFormState()" novalidate>
+                    <form id="carForm" method="post" action="" novalidate>
                         <input type="hidden" name="action" value="save">
                         <input type="hidden" id="CarId" name="CarId" value="<?php echo htmlspecialchars($carId); ?>">
 

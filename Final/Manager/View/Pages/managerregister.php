@@ -7,8 +7,8 @@ require_once __DIR__ . "/../../Controller/managerregisterController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerregister.css">
-        <script src="../JS/manager_ajax.js" defer></script>
-        <script src="../JS/managervalidation.js" defer></script>
+        <script src="../JS/managercommon.js" defer></script>
+        <script src="../JS/managerregister.js" defer></script>
         <title> Manager - Register </title>
     </head>
     <body>

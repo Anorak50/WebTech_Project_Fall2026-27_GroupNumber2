@@ -1,14 +1,6 @@
-// Client-side JS validation for Final/Manager (server-side PHP validation runs as fallback/authority)
+// Shared client-side form validation helpers for Final/Manager views
 
-document.addEventListener("DOMContentLoaded", function () {
-    hookValidatedForm("managerLoginForm", validateManagerLoginForm, "MgrLoginMsg");
-    hookValidatedForm("managerRegisterForm", validateManagerRegisterForm, "MgrRegMsg");
-    hookValidatedForm("carForm", validateCarForm, "msg");
-    hookValidatedForm("maintenanceForm", validateMaintenanceForm, "msg");
-    hookValidatedForm("profileForm", validateProfileForm, "msg");
-});
-
-function hookValidatedForm(formId, validatorFn, bannerId) {
+function hookValidatedForm(formId, validatorFn, bannerId, afterResetFn) {
     var form = document.getElementById(formId);
     if (!form) {
         return;
@@ -24,6 +16,9 @@ function hookValidatedForm(formId, validatorFn, bannerId) {
     form.addEventListener("reset", function () {
         setTimeout(function () {
             clearFormErrors(form, bannerId);
+            if (typeof afterResetFn === "function") {
+                afterResetFn();
+            }
         }, 0);
     });
 }
@@ -74,8 +69,6 @@ function allPassed(results) {
     }
     return true;
 }
-
-// ---------- Shared JS validators (intentionally distinct from PHP server-side rules) ----------
 
 function jsCheckTextName(inputId, errorId) {
     var val = document.getElementById(inputId).value.trim();
@@ -171,93 +164,4 @@ function jsCheckCheckbox(boxId, errorId, message) {
         return setFieldError(errorId, message);
     }
     return clearFieldError(errorId);
-}
-
-// ---------- Per-form validators ----------
-
-function validateManagerLoginForm() {
-    var results = [
-        jsCheckEmail("MgrLoginEmail", "MgrLoginEmailError"),
-        jsCheckPasswordBasic("MgrLoginPassword", "MgrLoginPasswordError", true)
-    ];
-    return allPassed(results);
-}
-
-function validateManagerRegisterForm() {
-    var results = [
-        jsCheckTextName("MgrName", "MgrNameError"),
-        jsCheckEmail("MgrEmail", "MgrEmailError"),
-        jsCheckPhone("MgrPhone", "MgrPhoneError"),
-        jsCheckNumberRange("MgrAge", "MgrAgeError", 21, 65, "Age"),
-        jsCheckNumberRange("MgrExperience", "MgrExperienceError", 0, 45, "Experience"),
-        jsCheckRadio("MgrGender", "MgrGenderError", "Please select a gender."),
-        jsCheckSelect("MgrBranch", "MgrBranchError", "Please select a branch."),
-        jsCheckPasswordBasic("MgrPassword", "MgrPasswordError", true),
-        jsCheckPasswordConfirm("MgrPassword", "MgrConfirm", "MgrConfirmError", true),
-        jsCheckCheckbox("MgrTerms", "MgrTermsError", "You must agree to the code of conduct.")
-    ];
-    return allPassed(results);
-}
-
-function validateCarForm() {
-    var carName = document.getElementById("CarName").value.trim();
-    var nameOk = carName === ""
-        ? setFieldError("CarNameError", "Please enter the car name.")
-        : clearFieldError("CarNameError");
-
-    var seatsRaw = document.getElementById("CarSeats").value.trim();
-    var seatsNum = Number(seatsRaw);
-    var seatsOk = (seatsRaw === "" || Number.isNaN(seatsNum) || !Number.isInteger(seatsNum) || seatsNum < 1)
-        ? setFieldError("CarSeatsError", "Seats must be a whole number greater than 0.")
-        : clearFieldError("CarSeatsError");
-
-    var priceRaw = document.getElementById("CarPrice").value.trim();
-    var priceNum = Number(priceRaw);
-    var priceOk = (priceRaw === "" || Number.isNaN(priceNum) || priceNum <= 0)
-        ? setFieldError("CarPriceError", "Price per day must be greater than 0.")
-        : clearFieldError("CarPriceError");
-
-    var results = [
-        nameOk,
-        jsCheckSelect("CarType", "CarTypeError", "Please select the car type."),
-        seatsOk,
-        priceOk,
-        jsCheckSelect("CarBranch", "CarBranchError", "Please select the branch."),
-        jsCheckSelect("CarStatus", "CarStatusError", "Please select the car status.")
-    ];
-    return allPassed(results);
-}
-
-function validateMaintenanceForm() {
-    var noteVal = document.getElementById("MaintenanceNote").value.trim();
-    var noteOk = noteVal === ""
-        ? setFieldError("MaintenanceNoteError", "Please enter a maintenance note.")
-        : clearFieldError("MaintenanceNoteError");
-
-    var dateVal = document.getElementById("MaintenanceDate").value.trim();
-    var dateOk = dateVal === "" || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)
-        ? setFieldError("MaintenanceDateError", "Please enter a date in YYYY-MM-DD format.")
-        : clearFieldError("MaintenanceDateError");
-
-    var results = [
-        jsCheckSelect("MaintenanceCar", "MaintenanceCarError", "Please select a car."),
-        noteOk,
-        dateOk
-    ];
-    return allPassed(results);
-}
-
-function validateProfileForm() {
-    var results = [
-        jsCheckTextName("ProfileName", "ProfileNameError"),
-        jsCheckEmail("ProfileEmail", "ProfileEmailError"),
-        jsCheckPhone("ProfilePhone", "ProfilePhoneError"),
-        jsCheckNumberRange("ProfileAge", "ProfileAgeError", 21, 65, "Age"),
-        jsCheckNumberRange("ProfileExperience", "ProfileExperienceError", 0, 45, "Experience"),
-        jsCheckSelect("ProfileGender", "ProfileGenderError", "Please select a gender."),
-        jsCheckSelect("ProfileBranch", "ProfileBranchError", "Please select a branch."),
-        jsCheckPasswordBasic("ProfilePassword", "ProfilePasswordError", false),
-        jsCheckPasswordConfirm("ProfilePassword", "ProfileConfirm", "ProfileConfirmError", false)
-    ];
-    return allPassed(results);
 }

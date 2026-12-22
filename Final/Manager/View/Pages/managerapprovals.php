@@ -7,7 +7,7 @@ require_once __DIR__ . "/../../Controller/managerapprovalsController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerapprovals.css">
-        <script src="../JS/manager_ajax.js" defer></script>
+        <script src="../JS/managerapprovals.js" defer></script>
         <title> Manager - Booking Approvals </title>
     </head>
     <body>

@@ -7,7 +7,8 @@ require_once __DIR__ . "/../../Controller/managerprofileController.php";
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../Design/managerprofile.css">
-        <script src="../JS/managervalidation.js" defer></script>
+        <script src="../JS/managercommon.js" defer></script>
+        <script src="../JS/managerprofile.js" defer></script>
         <title> Manager - My Profile </title>
     </head>
     <body>
