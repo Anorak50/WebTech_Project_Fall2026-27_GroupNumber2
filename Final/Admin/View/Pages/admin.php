@@ -129,8 +129,8 @@
                             <option value="manager" <?php if ($addUserRole === "manager") echo "selected"; ?>> Manager </option>
                             <option value="driver" <?php if ($addUserRole === "driver") echo "selected"; ?>> Driver </option>
                             <option value="customer" <?php if ($addUserRole === "customer") echo "selected"; ?>> Customer </option>
-
                         </select>
+        <p id="addUserRoleError" class="error"><?php echo htmlspecialchars($addUserRoleError); ?></p> 
 
         <label for="UserStatus"> Status</label>
         <div class="radiogroup">
